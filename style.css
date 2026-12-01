@@ -28,3 +28,23 @@
 #hotspots .hotspot:hover::after,#hotspots .hotspot:focus-visible::after{background:white;box-shadow:0 0 0 5px #c8a9e879,0 0 14px #d6b8ff}
 #scene:has(#panel:not([hidden])) #hotspots{visibility:hidden}
 #main-menu[hidden]{display:none!important}#main-menu{position:fixed;inset:0;z-index:100;background:#0d0915 url('assets/office2.png') center/cover no-repeat;display:flex;align-items:center;justify-content:center;overflow:auto}#main-menu::before{content:'';position:absolute;inset:0;background:#100b18b5;pointer-events:none}.menu-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#09070e}.menu-content{position:relative;z-index:1;width:min(760px,94vw);padding:30px;color:#f1e9fa}.menu-home .menu-content{align-self:flex-end;text-align:center;padding:20px 15px 26px}.menu-logo{display:none}.cover-missing .menu-logo{display:block;margin-bottom:25px}.menu-logo h1{font-family:Georgia,serif;font-size:clamp(35px,8vw,95px);letter-spacing:.18em;margin:10px 0}.menu-logo h2{letter-spacing:.18em;font-weight:400}.menu-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:#100b18c9;padding:12px;border:1px solid #6f578d;border-radius:8px}.menu-actions button{min-width:125px;background:#1f162ee8;border:1px solid #7e6698}.menu-rules,.menu-settings{align-items:flex-start!important}.menu-rules .menu-content,.menu-settings .menu-content{margin:24px auto;background:#160f22f5;border:1px solid #65507e;border-radius:10px;line-height:1.6}.menu-content li{margin:10px 0}.menu-content h1{letter-spacing:.06em;font-family:Georgia,serif}.menu-content h2{font-size:19px}
+/* Framed opening screen and illustrated briefing, matching the laundry layout. */
+#main-menu{background:#0d0915;padding:12px;display:grid;place-items:center}
+#main-menu::before{display:none}
+.menu-frame{position:relative;width:min(1100px,100%,calc((100dvh - 24px)*1.7778));aspect-ratio:16/9;overflow:hidden;border:1px solid #77618e;background:#160f22 url('assets/office2.png') center/cover no-repeat;box-shadow:0 12px 50px #0009}
+.menu-home .menu-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0d0915ed 0%,#0d0915b0 25%,#0d091500 55%);pointer-events:none}
+.menu-cover{object-fit:cover}
+.menu-home .menu-content{position:absolute;z-index:3;left:5%;top:50%;transform:translateY(-50%);width:24%;padding:0;text-align:left}
+.menu-home .menu-actions{display:grid;grid-template-columns:1fr;gap:7px;padding:0;border:0;background:transparent}
+.menu-home .menu-actions button{width:100%;min-width:0;text-align:left;border-radius:4px;padding:clamp(7px,1vw,13px);font-weight:bold;background:#21182ee8}
+.menu-home .menu-actions button:first-child{background:#c2aedb;color:#1b1128}
+.menu-home.cover-missing .menu-content{width:45%}
+.menu-rules .menu-frame::before,.menu-settings .menu-frame::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#100b18f5,#100b18d9 45%,#100b1833);pointer-events:none}
+#main-menu.menu-rules,#main-menu.menu-settings{align-items:center!important}
+.menu-rules .menu-content,.menu-settings .menu-content{position:absolute;inset:0;margin:0;width:100%;padding:clamp(14px,3vw,34px);background:none;border:0;display:flex;flex-direction:column;justify-content:space-between}
+.tutorial-top,.tutorial-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tutorial-card{max-width:60%;padding:16px 0;overflow:auto}
+.tutorial-card h1{font-size:clamp(19px,3vw,38px);margin:0 0 15px}
+.tutorial-card p{font-size:clamp(13px,1.8vw,20px);line-height:1.55}
+.tutorial-nav span{color:#c3a9dc;font-size:13px}
+@media(max-width:600px) and (orientation:portrait){.menu-frame{width:100%;min-height:75dvh;aspect-ratio:auto}.menu-cover{object-fit:contain;object-position:center 25%}.menu-home .menu-frame::after{background:linear-gradient(0deg,#0d0915 0%,#0d0915 34%,transparent 65%)}.menu-home .menu-content{top:auto;bottom:5%;left:8%;width:84%;transform:none}.tutorial-card{max-width:100%;background:#160f22c9;padding:12px}.menu-rules .menu-frame::before{background:#100b1888}}

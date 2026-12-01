@@ -9,21 +9,35 @@ const rules=[
 'Следите за усталостью. Кофе и сон на совещаниях помогут вам пережить рабочий день.',
 'В конце каждого дня необходимо заполнить и подписать отчёт. Достоверность предоставленной информации остаётся на вашей совести.'
 ];
+
+const tutorialPages=[
+ ['Добро пожаловать в WARLOCK','office2','Вам предстоит пережить десять рабочих дней в должности руководителя компании. В вашем распоряжении сотрудники, лаборатория, секретная документация и закрытый сектор. К сожалению, вместе с полномочиями вам достались и обязанности.'],
+ ['Рабочий распорядок','meeting',rules[0]+' '+rules[5]+' Игровое время зависит от ваших действий. Вы можете спокойно изучать документы, читать переписки и принимать решения.'],
+ ['Ваш кабинет','office2',rules[1]+' '+rules[4]],
+ ['Лаборатория','lab',rules[2]],
+ ['Закрытый сектор','control',rules[3]],
+ ['Конец рабочего дня','office2',rules[6]+' Помните: ваши действия, бездействие и принятые решения могут повлиять на дальнейшие события. WARLOCK благодарит вас за сотрудничество. Желаем продуктивной рабочей недели. По возможности — двух.']
+];
+let tutorialIndex=0,starting=false;
 function enterGame(){menu.hidden=true;$('game').inert=false;localStorage.setItem('warlock-started','1');if(events[s.hour]&&!s.finished)showReminder()}
+function resetAndEnter(){localStorage.removeItem('warlock-v1');localStorage.setItem('warlock-started','1');sessionStorage.setItem('warlock-new-game','yes');location.reload()}
 function menuPage(page='home'){
  hideReminder();menu.hidden=false;$('game').inert=true;menu.replaceChildren();menu.className='menu-'+page;
- const content=el('div','');content.className='menu-content';menu.append(content);
+ const frame=el('section','');frame.className='menu-frame';menu.append(frame);
+ const content=el('div','');content.className='menu-content';frame.append(content);
  if(page==='home'){
- const picture=el('img','');picture.className='menu-cover';picture.alt='WARLOCK: Business as Usual';picture.src='assets/cover.webp';picture.onerror=()=>{picture.hidden=true;menu.classList.add('cover-missing')};menu.prepend(picture);
+ const picture=el('img','');picture.className='menu-cover';picture.alt='WARLOCK: Business as Usual';picture.src='assets/cover.webp?v=8';picture.onerror=()=>{picture.hidden=true;menu.classList.add('cover-missing')};frame.prepend(picture);
  let logo=el('div','');logo.className='menu-logo';logo.append(el('small','GOSSIP SAINTFOUR PRESENTS'),el('h1','WARLOCK'),el('h2','BUSINESS AS USUAL'),el('p','Ten working days. No excuses.'));content.append(logo);
  const actions=el('div','');actions.className='menu-actions';
  const hasSave=localStorage.getItem('warlock-started')==='1'||s.day>0||s.hour>9||s.logs.length>0;
- actions.append(btn('Новая игра',()=>{if(hasSave&&!confirm('Начать заново? Текущий прогресс будет удалён.'))return;localStorage.removeItem('warlock-v1');localStorage.setItem('warlock-started','1');sessionStorage.setItem('warlock-new-game','yes');location.reload()}),btn('Продолжить',enterGame,!hasSave),btn('Правила',()=>menuPage('rules')),btn('Настройки',()=>menuPage('settings')));content.append(actions);return}
- content.append(btn('← Главное меню',()=>menuPage()));
+ actions.append(btn('Новая игра',()=>{if(hasSave&&!confirm('Начать заново? Текущий прогресс будет удалён только после прочтения правил.'))return;starting=true;tutorialIndex=0;menuPage('rules')}),btn('Продолжить',enterGame,!hasSave),btn('Правила',()=>{starting=false;tutorialIndex=0;menuPage('rules')}),btn('Настройки',()=>menuPage('settings')));content.append(actions);return}
  if(page==='rules'){
- content.append(el('h1','WARLOCK: BUSINESS AS USUAL'),el('h2','Добро пожаловать в WARLOCK, мистер Говард.'),el('p','Вам предстоит пережить десять рабочих дней в должности руководителя компании. В вашем распоряжении сотрудники, лаборатория, секретная документация и закрытый сектор. К сожалению, вместе с полномочиями вам достались и обязанности.'),el('h3','Правила рабочего распорядка'));
- let list=el('ol','');rules.forEach(r=>list.append(el('li',r)));content.append(list,el('p','Игровое время зависит от ваших действий. Вы можете спокойно изучать документы, читать переписки и принимать решения.'),el('p','Помните: ваши действия, бездействие и принятые решения могут повлиять на дальнейшие события.'),el('strong','WARLOCK благодарит вас за сотрудничество.'),el('p','Желаем продуктивной рабочей недели. По возможности — двух.'))
- }else{content.append(el('h1','Настройки'),btn('Звуки уведомлений: '+(pc.sound?'вкл':'выкл'),()=>{pc.sound=!pc.sound;save();menuPage('settings')}),btn('Проверить сигнал',ping))}
+ const [title,bg,copy]=tutorialPages[tutorialIndex];frame.style.backgroundImage='url(assets/'+bg+'.png)';
+ let top=el('div','');top.className='tutorial-top';top.append(el('small','WARLOCK / ВВОДНЫЙ ИНСТРУКТАЖ'),btn('× В меню',()=>menuPage()));content.append(top);
+ let card=el('div','');card.className='tutorial-card';card.append(el('h1',title),el('p',copy));content.append(card);
+ let nav=el('div','');nav.className='tutorial-nav';nav.append(btn('Назад',()=>{tutorialIndex--;menuPage('rules')},tutorialIndex===0),el('span',(tutorialIndex+1)+' / '+tutorialPages.length),btn(tutorialIndex===tutorialPages.length-1?(starting?'Начать игру':'Готово'):'Далее',()=>{if(tutorialIndex<tutorialPages.length-1){tutorialIndex++;menuPage('rules')}else if(starting)resetAndEnter();else menuPage()}));content.append(nav);return
+ }
+ content.append(btn('← Главное меню',()=>menuPage()),el('h1','Настройки'),btn('Звуки уведомлений: '+(pc.sound?'вкл':'выкл'),()=>{pc.sound=!pc.sound;save();menuPage('settings')}),btn('Проверить сигнал',ping));
 }
 $('menu-button').onclick=()=>{if(!busy){save();menuPage()}};
 if(sessionStorage.getItem('warlock-new-game')==='yes'){sessionStorage.removeItem('warlock-new-game');enterGame()}else menuPage();
