@@ -78,3 +78,8 @@
 #scene.glasses-off #hands{filter:blur(3px)}
 #scene.glasses-off #hotspots{filter:blur(2px)}
 #glasses-button[aria-pressed="true"]{border-color:#b69bd4;background:#49345e}
+#howard-speech{display:flex;align-items:center;gap:12px;width:min(100%,calc(70dvh * 16 / 9));align-self:center;flex:none;min-height:64px;padding:7px 12px;background:#1a1424;border-top:1px solid #463456}
+#howard-speech img{width:50px;height:50px;flex:none;object-fit:cover;object-position:center;border:1px solid #68517e;border-radius:3px}
+#howard-speech b{display:block;color:#bda0db;font-size:10px;letter-spacing:1.6px;margin-bottom:4px}
+#howard-speech #howard-line{font-size:14px}
+@media(max-width:650px){#howard-speech{width:100%;padding:5px 8px;min-height:54px;font-size:12px}#howard-speech img{width:42px;height:42px}}
