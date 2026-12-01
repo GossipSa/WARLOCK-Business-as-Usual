@@ -96,3 +96,17 @@
 #game.vision-blur #panel,#game.vision-blur #computer,#game.vision-blur #smartphone-overlay .smartphone,#game.vision-blur #notice,#game.vision-blur #location,#game.vision-blur #howard-speech,#game.vision-blur #clock,#game.vision-blur #status,#game.vision-blur #reminder{filter:blur(4px)}
 #game.vision-blur header button:not(#glasses-button),#game.vision-blur #rooms,#game.vision-blur #actions,#game.vision-blur footer button{filter:blur(2.5px)}
 #game #glasses-button{position:relative;z-index:31;filter:none}
+/* Compact, always visible status dashboard above the room scene. */
+#status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;flex:none;width:100%;padding:8px 16px 10px;background:#100d17;border-top:1px solid #2c2338;border-bottom:1px solid #392c47;font-size:12px;color:#ddd4e7}
+.status-item{min-width:0;--metric-color:#aa86ce}
+.status-item[data-metric="fatigue"]{--metric-color:#d1a069}
+.status-item[data-metric="loyalty"]{--metric-color:#81b49a}
+.status-item[data-metric="reputation"]{--metric-color:#b29bd4}
+.status-item[data-level="warning"]{--metric-color:#d5a367}
+.status-item[data-level="critical"]{--metric-color:#e57980}
+.status-label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;line-height:1.2}
+.status-number{color:var(--metric-color);font-variant-numeric:tabular-nums;font-weight:650;flex:none}
+.status-track{height:5px;background:#302639;border-radius:4px;overflow:hidden}
+.status-fill{height:100%;width:0;background:var(--metric-color);border-radius:4px;transition:width .3s ease,background .25s ease}
+footer{justify-content:flex-end}
+@media(max-width:700px){#status{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;padding:7px 12px;font-size:11px}}
