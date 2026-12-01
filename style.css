@@ -60,3 +60,7 @@
 #main-menu{display:flex;align-items:center;justify-content:center}
 #main-menu .menu-frame{flex:none;width:min(1100px,calc(100vw - 24px),calc((100dvh - 24px)*16/9));height:auto;aspect-ratio:16/9;min-width:0;min-height:0}
 @media(max-width:600px) and (orientation:portrait){#main-menu .menu-frame{width:calc(100vw - 24px);height:calc(100dvh - 24px);aspect-ratio:auto}}
+/* Keep the background and all foreground anchors in one fixed 16:9 coordinate space. */
+#game #scene{flex:none;align-self:center;width:min(100%,calc(70dvh * 16 / 9));height:auto;min-height:0;max-height:none;aspect-ratio:16/9}
+#game #background{inset:0;object-fit:fill}
+@media(max-width:650px){#game #scene{width:100%;height:auto;min-height:0;aspect-ratio:16/9}#scene #hands[data-pose="idle"]{width:44%;bottom:-13%}#scene[data-room="meeting"] #hands[data-pose="idle"]{width:43%;bottom:-12%}#scene[data-room="control"] #hands[data-pose="idle"]{width:40%;bottom:-13%}#scene #hands:not([data-pose="idle"]){max-height:53%}}
