@@ -52,3 +52,7 @@
 .menu-rules .tutorial-card h1{font-size:clamp(18px,2.4vw,30px);margin:0 0 8px}
 .menu-rules .tutorial-card p{white-space:pre-line;font-size:clamp(11px,1.25vw,16px);line-height:1.45;margin:0}
 @media(max-width:600px){.menu-rules .tutorial-card{max-width:100%;padding:10px}}
+.menu-home .menu-content{pointer-events:auto}
+.menu-rules .menu-content,.menu-confirm .menu-content{box-sizing:border-box;height:100%;min-height:0}
+.menu-rules .tutorial-nav,.menu-rules .tutorial-top{flex-shrink:0;position:relative;z-index:5}
+.menu-confirm .menu-content{position:relative;margin:auto;background:#160f22ef;border:1px solid #66517f;padding:24px;width:min(560px,90%);top:50%;transform:translateY(-50%)}

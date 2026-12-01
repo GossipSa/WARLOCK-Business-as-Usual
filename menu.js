@@ -26,13 +26,14 @@ function menuPage(page='home'){
  let logo=el('div','');logo.className='menu-logo';logo.append(el('small','GOSSIP SAINTFOUR PRESENTS'),el('h1','WARLOCK'),el('h2','BUSINESS AS USUAL'),el('p','Ten working days. No excuses.'));content.append(logo);
  const actions=el('div','');actions.className='menu-actions';
  const hasSave=localStorage.getItem('warlock-started')==='1'||s.day>0||s.hour>9||s.logs.length>0;
- actions.append(btn('Новая игра',()=>{if(hasSave&&!confirm('Начать заново? Текущий прогресс будет удалён только после прочтения правил.'))return;starting=true;tutorialIndex=0;menuPage('rules')}),btn('Продолжить',enterGame,!hasSave),btn('Правила',()=>{starting=false;tutorialIndex=0;menuPage('rules')}),btn('Настройки',()=>menuPage('settings')));content.append(actions);return}
+ actions.append(btn('Новая игра',()=>{starting=true;tutorialIndex=0;menuPage('rules')}),btn('Продолжить',enterGame,!hasSave),btn('Правила',()=>{starting=false;tutorialIndex=0;menuPage('rules')}),btn('Настройки',()=>menuPage('settings')));content.append(actions);return}
  if(page==='rules'){
  const [title,bg,copy]=tutorialPages[tutorialIndex];frame.style.backgroundImage='url(assets/'+bg+'.png)';
  let top=el('div','');top.className='tutorial-top';top.append(el('small','WARLOCK / ПРАВИЛА ИГРЫ'),btn('× В меню',()=>menuPage()));content.append(top);
  let card=el('div','');card.className='tutorial-card';card.append(el('h1',title),el('p',copy));content.append(card);
- let nav=el('div','');nav.className='tutorial-nav';nav.append(btn('Назад',()=>{tutorialIndex--;menuPage('rules')},tutorialIndex===0),el('span',(tutorialIndex+1)+' / '+tutorialPages.length),btn(tutorialIndex===tutorialPages.length-1?(starting?'Начать игру':'Готово'):'Далее',()=>{if(tutorialIndex<tutorialPages.length-1){tutorialIndex++;menuPage('rules')}else if(starting)resetAndEnter();else menuPage()}));content.append(nav);return
+ let nav=el('div','');nav.className='tutorial-nav';nav.append(btn('Назад',()=>{tutorialIndex--;menuPage('rules')},tutorialIndex===0),el('span',(tutorialIndex+1)+' / '+tutorialPages.length),btn(tutorialIndex===tutorialPages.length-1?(starting?'Начать игру':'Готово'):'Далее',()=>{if(tutorialIndex<tutorialPages.length-1){tutorialIndex++;menuPage('rules')}else if(starting){if(s.day>0||s.hour>9||s.logs.length>0){menuPage('confirm')}else resetAndEnter()}else menuPage()}));content.append(nav);return
  }
+ if(page==='confirm'){content.append(el('h1','Начать новую игру?'),el('p','Текущий прогресс будет удалён.'),btn('Начать заново',resetAndEnter),btn('Отмена',()=>menuPage('rules')));return}
  content.append(btn('← Главное меню',()=>menuPage()),el('h1','Настройки'),btn('Звуки уведомлений: '+(pc.sound?'вкл':'выкл'),()=>{pc.sound=!pc.sound;save();menuPage('settings')}),btn('Проверить сигнал',ping));
 }
 $('menu-button').onclick=()=>{if(!busy){save();menuPage()}};
