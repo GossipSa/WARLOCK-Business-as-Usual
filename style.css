@@ -48,3 +48,7 @@
 .tutorial-card p{font-size:clamp(13px,1.8vw,20px);line-height:1.55}
 .tutorial-nav span{color:#c3a9dc;font-size:13px}
 @media(max-width:600px) and (orientation:portrait){.menu-frame{width:100%;min-height:75dvh;aspect-ratio:auto}.menu-cover{object-fit:contain;object-position:center 25%}.menu-home .menu-frame::after{background:linear-gradient(0deg,#0d0915 0%,#0d0915 34%,transparent 65%)}.menu-home .menu-content{top:auto;bottom:5%;left:8%;width:84%;transform:none}.tutorial-card{max-width:100%;background:#160f22c9;padding:12px}.menu-rules .menu-frame::before{background:#100b1888}}
+.menu-rules .tutorial-card{max-width:76%;min-height:0;flex:1;margin:8px 0;padding:12px 18px;background:#100b18b8;border:1px solid #66517f;border-radius:5px}
+.menu-rules .tutorial-card h1{font-size:clamp(18px,2.4vw,30px);margin:0 0 8px}
+.menu-rules .tutorial-card p{white-space:pre-line;font-size:clamp(11px,1.25vw,16px);line-height:1.45;margin:0}
+@media(max-width:600px){.menu-rules .tutorial-card{max-width:100%;padding:10px}}

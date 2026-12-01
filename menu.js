@@ -11,12 +11,8 @@ const rules=[
 ];
 
 const tutorialPages=[
- ['Добро пожаловать в WARLOCK','office2','Вам предстоит пережить десять рабочих дней в должности руководителя компании. В вашем распоряжении сотрудники, лаборатория, секретная документация и закрытый сектор. К сожалению, вместе с полномочиями вам достались и обязанности.'],
- ['Рабочий распорядок','meeting',rules[0]+' '+rules[5]+' Игровое время зависит от ваших действий. Вы можете спокойно изучать документы, читать переписки и принимать решения.'],
- ['Ваш кабинет','office2',rules[1]+' '+rules[4]],
- ['Лаборатория','lab',rules[2]],
- ['Закрытый сектор','control',rules[3]],
- ['Конец рабочего дня','office2',rules[6]+' Помните: ваши действия, бездействие и принятые решения могут повлиять на дальнейшие события. WARLOCK благодарит вас за сотрудничество. Желаем продуктивной рабочей недели. По возможности — двух.']
+ ['Правила игры · 1/2','office2','Добро пожаловать в WARLOCK, мистер Говард.\n\nВам предстоит пережить десять рабочих дней в должности руководителя компании. В вашем распоряжении сотрудники, лаборатория, секретная документация и закрытый сектор. К сожалению, вместе с полномочиями вам достались и обязанности.\n\n'+rules.slice(0,4).map((r,i)=>(i+1)+'. '+r).join('\n\n')],
+ ['Правила игры · 2/2','lab',rules.slice(4).map((r,i)=>(i+5)+'. '+r).join('\n\n')+'\n\nИгровое время зависит от ваших действий. Вы можете спокойно изучать документы, читать переписки и принимать решения.\n\nПомните: ваши действия, бездействие и принятые решения могут повлиять на дальнейшие события.\n\nWARLOCK благодарит вас за сотрудничество.\nЖелаем продуктивной рабочей недели. По возможности — двух.']
 ];
 let tutorialIndex=0,starting=false;
 function enterGame(){menu.hidden=true;$('game').inert=false;localStorage.setItem('warlock-started','1');if(events[s.hour]&&!s.finished)showReminder()}
@@ -33,7 +29,7 @@ function menuPage(page='home'){
  actions.append(btn('Новая игра',()=>{if(hasSave&&!confirm('Начать заново? Текущий прогресс будет удалён только после прочтения правил.'))return;starting=true;tutorialIndex=0;menuPage('rules')}),btn('Продолжить',enterGame,!hasSave),btn('Правила',()=>{starting=false;tutorialIndex=0;menuPage('rules')}),btn('Настройки',()=>menuPage('settings')));content.append(actions);return}
  if(page==='rules'){
  const [title,bg,copy]=tutorialPages[tutorialIndex];frame.style.backgroundImage='url(assets/'+bg+'.png)';
- let top=el('div','');top.className='tutorial-top';top.append(el('small','WARLOCK / ВВОДНЫЙ ИНСТРУКТАЖ'),btn('× В меню',()=>menuPage()));content.append(top);
+ let top=el('div','');top.className='tutorial-top';top.append(el('small','WARLOCK / ПРАВИЛА ИГРЫ'),btn('× В меню',()=>menuPage()));content.append(top);
  let card=el('div','');card.className='tutorial-card';card.append(el('h1',title),el('p',copy));content.append(card);
  let nav=el('div','');nav.className='tutorial-nav';nav.append(btn('Назад',()=>{tutorialIndex--;menuPage('rules')},tutorialIndex===0),el('span',(tutorialIndex+1)+' / '+tutorialPages.length),btn(tutorialIndex===tutorialPages.length-1?(starting?'Начать игру':'Готово'):'Далее',()=>{if(tutorialIndex<tutorialPages.length-1){tutorialIndex++;menuPage('rules')}else if(starting)resetAndEnter();else menuPage()}));content.append(nav);return
  }
