@@ -110,3 +110,17 @@
 .status-fill{height:100%;width:0;background:var(--metric-color);border-radius:4px;transition:width .3s ease,background .25s ease}
 footer{justify-content:flex-end}
 @media(max-width:700px){#status{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;padding:7px 12px;font-size:11px}}
+/* Desktop: use the space alongside the fixed-ratio first-person scene. */
+#game-layout{display:grid;grid-template-columns: minmax(155px,1fr) minmax(0,5fr) minmax(155px,1fr);align-items:start;gap:12px;padding:12px;flex:1;min-width:0}
+#game-center{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:start}
+#game #game-center #scene,#game-center #howard-speech{width:100%;max-width:100%}
+.game-sidebar{display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px;background:#15101e;border:1px solid #392c47;border-radius:6px;max-height:calc(100dvh - 90px);overflow:auto}
+.game-sidebar h2{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#bda0db;margin:4px 0}
+#left-sidebar #status{grid-template-columns:1fr;padding:0 0 12px;gap:12px;border:0;background:transparent}
+#left-sidebar #rooms,#right-sidebar #actions,#quick-controls,#right-sidebar footer{display:grid;grid-template-columns:1fr;gap:7px;padding:0;margin:0;background:transparent}
+.game-sidebar button{width:100%;min-width:0;text-align:left;padding:9px 10px;font-size:13px;white-space:normal;line-height:1.2}
+#right-sidebar footer{margin-top:5px;border-top:1px solid #392c47;padding-top:10px}
+#game.vision-blur #quick-controls button:not(#glasses-button){filter:blur(2.5px)}
+@media(min-width:1000px){#game{max-width:none}#game-layout{grid-template-columns:minmax(155px,1fr) minmax(0,min(calc(100vw - 350px),calc((100dvh - 140px)*16/9))) minmax(155px,1fr);gap:10px;padding:10px}#game-center #howard-speech{min-height:60px}}
+@media(max-width:999px) and (min-width:761px){#game-layout{grid-template-columns:140px minmax(0,1fr) 140px;gap:6px;padding:6px}.game-sidebar{padding:7px}.game-sidebar button{font-size:12px;padding:7px}}
+@media(max-width:760px){#game-layout{display:flex;flex-direction:column;gap:0;padding:0}.game-sidebar{display:contents}#game-layout h2{display:none}#left-sidebar #status{order:0;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;padding:7px 12px;background:#100d17}#game-center{order:1;width:100%}#left-sidebar #rooms{order:2}#right-sidebar #actions{order:3}#quick-controls{order:4}#right-sidebar footer{order:5}#left-sidebar #rooms,#right-sidebar #actions,#quick-controls,#right-sidebar footer{display:flex;flex-wrap:wrap;width:100%;padding:7px 9px;gap:5px;background:#100d17} .game-sidebar button{width:auto;font-size:12px;padding:8px 10px}#game-center #howard-speech{width:100%}}

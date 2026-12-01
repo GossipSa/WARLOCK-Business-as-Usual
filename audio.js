@@ -20,7 +20,8 @@ function fx(name){switch(name){
  case 'key':hiss(.045,.07,1900);tone(300,.035,.025,0,'triangle');break;
  case 'paper':hiss(.23,.095,2100);hiss(.15,.06,1100,.13);break;
  case 'pen':hiss(.32,.055,3200);tone(800,.05,.024,.33,'triangle');break;
- case 'coffee':tone(820,.16,.07,0,'sine',610);tone(1330,.12,.038);hiss(.34,.055,550,.14);tone(440,.13,.06,.65,'triangle',290);break;
+ case 'coffee':tone(820,.12,.055,0,'sine',610);tone(1330,.09,.028);break;
+ case 'sip':hiss(.28,.18,850);hiss(.19,.12,1450,.035);tone(105,.16,.055,.17,'sine','effects',65);hiss(.10,.055,420,.29);break;
  case 'glass':tone(1270,.24,.065);tone(1920,.15,.035,.02);break;
  case 'analyzer':tone(520,.10,.065);tone(780,.15,.065,.13);tone(1040,.20,.045,.30);break;
  case 'door':hiss(.48,.09,300,0,'lowpass');tone(90,.32,.055,0,'triangle','effects',48);hiss(.09,.09,1500,.4);break;
