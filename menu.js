@@ -34,7 +34,7 @@ function menuPage(page='home'){
  let nav=el('div','');nav.className='tutorial-nav';nav.append(btn('Назад',()=>{tutorialIndex--;menuPage('rules')},tutorialIndex===0),el('span',(tutorialIndex+1)+' / '+tutorialPages.length),btn(tutorialIndex===tutorialPages.length-1?(starting?'Начать игру':'Готово'):'Далее',()=>{if(tutorialIndex<tutorialPages.length-1){tutorialIndex++;menuPage('rules')}else if(starting){if(s.day>0||s.hour>9||s.logs.length>0){menuPage('confirm')}else resetAndEnter()}else menuPage()}));content.append(nav);return
  }
  if(page==='confirm'){content.append(el('h1','Начать новую игру?'),el('p','Текущий прогресс будет удалён.'),btn('Начать заново',resetAndEnter),btn('Отмена',()=>menuPage('rules')));return}
- content.append(btn('← Главное меню',()=>menuPage()),el('h1','Настройки'),btn('Звуки уведомлений: '+(pc.sound?'вкл':'выкл'),()=>{pc.sound=!pc.sound;save();menuPage('settings')}),btn('Проверить сигнал',ping));
+ content.append(btn('← Главное меню',()=>menuPage()),el('h1','Настройки'),btn('Звуки уведомлений: '+(pc.sound?'вкл':'выкл'),()=>{pc.sound=!pc.sound;save();menuPage('settings')}),btn('Проверить сигнал',ping));if(window.renderAudioSettings)renderAudioSettings(content);
 }
 $('menu-button').onclick=()=>{if(!busy){save();menuPage()}};
 if(sessionStorage.getItem('warlock-new-game')==='yes'){sessionStorage.removeItem('warlock-new-game');enterGame()}else menuPage();
