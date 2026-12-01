@@ -83,3 +83,5 @@
 #howard-speech b{display:block;color:#bda0db;font-size:10px;letter-spacing:1.6px;margin-bottom:4px}
 #howard-speech #howard-line{font-size:14px}
 @media(max-width:650px){#howard-speech{width:100%;padding:5px 8px;min-height:54px;font-size:12px}#howard-speech img{width:42px;height:42px}}
+#howard-speech img{width:44px;height:54px;object-fit:contain;object-position:center;background:#17121e}
+@media(max-width:650px){#howard-speech img{width:36px;height:45px}}

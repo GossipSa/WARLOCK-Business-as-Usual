@@ -1,5 +1,5 @@
 'use strict';
-const howardSpeech=el('aside','');howardSpeech.id='howard-speech';const howardPortrait=el('img','');howardPortrait.src='assets/howard-portrait.webp';howardPortrait.alt='Говард';const howardCopy=el('div','');const howardLine=el('div','');howardLine.setAttribute('aria-live','polite');howardCopy.append(el('b','НАТАНИЭЛЬ ГОВАРД'),howardLine);howardSpeech.append(howardPortrait,howardCopy);$('scene').after(howardSpeech);
+const howardSpeech=el('aside','');howardSpeech.id='howard-speech';const howardPortrait=el('img','');howardPortrait.src='assets/howard-portrait.webp?v=17';howardPortrait.alt='Говард';const howardCopy=el('div','');const howardLine=el('div','');howardLine.setAttribute('aria-live','polite');howardCopy.append(el('b','НАТАНИЭЛЬ ГОВАРД'),howardLine);howardSpeech.append(howardPortrait,howardCopy);$('scene').after(howardSpeech);
 const remarks={
 office:['Посмотрим, что на этот раз требует моего вмешательства.','Надеюсь, сегодня обойдётся без объяснительных.','Так. Что у нас по расписанию?'],
 meeting:['Постарайтесь уложиться в пять минут.','Надеюсь, у этого совещания есть цель.','Начнём.'],
