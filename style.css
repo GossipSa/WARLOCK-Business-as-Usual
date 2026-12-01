@@ -126,3 +126,9 @@ footer{justify-content:flex-end}
 #scene #hands[data-pose="coffee"]{left:72%;bottom:-7%;transform-origin:50% 80%}
 @keyframes howard-sip{0%{transform:translate(-50%,35%) scale(.98)}18%{transform:translate(-50%,0) scale(1)}34%,49%{transform:translate(-57%,-15%) scale(1.09)}70%,100%{transform:translate(-50%,0) scale(1)}}
 @keyframes howard-cup-away{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,50%);opacity:0}}
+.mail-group-label{font-size:10px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#b9a2d0;padding:9px 10px 6px;background:#1a1424;border-bottom:1px solid #392e49}
+.mail-row.priority.unread{border-left:3px solid #d6a367;background:#382b31}
+.mail-row.priority.selected{background:#493549}
+.mail-row .mail-priority-label{color:#e6b781;font-weight:750;letter-spacing:.08em;font-size:9px}
+.letter-priority{background:#f6e8d5;color:#754616;border-left:3px solid #c38a46;padding:8px 10px;font-size:11px;font-weight:650}
+.mail-tabs{flex-wrap:wrap}
