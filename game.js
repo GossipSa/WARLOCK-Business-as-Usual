@@ -13,7 +13,7 @@ function note(txt){$('notice').textContent=txt}
 function log(txt){s.logs.push({day:s.day,hour:s.hour,txt});save()}
 function panel(title){let p=$('panel');p.replaceChildren();p.hidden=false;p.append(btn('×',closePanel));p.lastChild.className='close';p.append(el('h2',title));return p}
 function closePanel(){if(busy)return;if(window.closeComputer)window.closeComputer();if(meetingOpen){meetingOpen=false;log('Покинул совещание');advance()}$('panel').hidden=true;pose='idle';render()}
-function setPose(p,lift=false){if(p!=='coffee'&&pose==='coffee'){clearCoffeeMotion()}pose=p;let h=$('hands');h.src='assets/'+p+'.png';h.dataset.pose=p;h.classList.toggle('lift',lift)}
+function setPose(p,lift=false){if(p!=='coffee'&&($('hands').dataset.pose==='coffee'||coffeeTimers.length)){clearCoffeeMotion()}pose=p;let h=$('hands');h.src='assets/'+p+'.png';h.dataset.pose=p;h.classList.toggle('lift',lift)}
 function advance(){if(busy)return;if(window.beforeHour&&!window.beforeHour())return;if(s.hour>=18||s.finished)return; if(s.hour===10&&!s.done.includes('meeting')){s.done.push('meeting');log('Пропустил совещание')};s.hour++;if(s.hour===12&&s.day===0)note('Лаборатория: образцы готовы к проверке.');if(s.hour===14&&s.day===0){s.stability=Math.max(0,s.stability-9);note('WARLOCK: зарегистрировано отклонение башни.')}s.fatigue=Math.min(100,s.fatigue+3);s.stability=Math.max(0,s.stability-(s.gate?5:1));save();render();if(s.hour===18)note('Рабочий день окончен. Вернитесь в кабинет и сдайте отчёт.');if(window.hourChanged)window.hourChanged()}
 function act(txt,p){if(s.hour>=18){note('Сначала сдайте отчёт.');return}if(p)setPose(p);log(txt);note(txt);advance()}
 function renderGlasses(){let off=!!s.flags.glassesOff;$('scene').classList.toggle('glasses-off',off);$('game').classList.toggle('vision-blur',off);let b=$('glasses-button');if(b){b.textContent=off?'Надеть очки':'Снять очки';b.setAttribute('aria-pressed',String(off))}}
@@ -26,7 +26,7 @@ function clearCoffeeMotion(){coffeeSequence++;for(const t of coffeeTimers)clearT
 function updateCoffeeButtons(){let left=Math.max(0,Math.ceil((coffeeUntil-Date.now())/1000));for(const b of document.querySelectorAll('#actions button[data-coffee]')){b.disabled=busy||s.finished||s.hour>=18||left>0;b.textContent=left?'Кофе · '+left+' с':'Кофе'}for(const b of document.querySelectorAll('#hotspots button[aria-label="Кофе"]')){b.disabled=left>0||busy||s.finished||s.hour>=18;b.title=left?'Кофе будет доступен через '+left+' с':'Кофе'}}
 function coffee(){if(busy||s.finished||s.hour>=18)return;if(Date.now()<coffeeUntil){note('Кофе будет доступен через '+Math.ceil((coffeeUntil-Date.now())/1000)+' с.');return}clearCoffeeMotion();const seq=coffeeSequence,room=s.room,day=s.day;coffeeUntil=Date.now()+COFFEE_COOLDOWN;s.fatigue=Math.max(0,s.fatigue-18);setPose('coffee');note('Кофе. Наконец-то.');log('Выпил кофе');save();render();const h=$('hands');h.classList.add('coffee-motion');
 const stillHolding=()=>seq===coffeeSequence&&pose==='coffee'&&s.room===room&&s.day===day;
-for(const delay of [750,2200])coffeeTimers.push(setTimeout(()=>{if(stillHolding()&&typeof fx==='function')fx('sip')},delay));
+coffeeTimers.push(setTimeout(()=>{if(stillHolding()&&typeof fx==='function')fx('sip')},1050));
 coffeeTimers.push(setTimeout(()=>{if(stillHolding()){h.classList.remove('coffee-motion');h.classList.add('coffee-putdown')}},2800));
 coffeeTimers.push(setTimeout(()=>{if(stillHolding()){h.classList.remove('coffee-putdown');if(typeof fx==='function')fx('cupdown');setPose('idle');render()}},3500));
 updateCoffeeButtons()}
