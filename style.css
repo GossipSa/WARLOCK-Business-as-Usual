@@ -71,3 +71,10 @@
 .smartphone-head button{padding:5px 7px;font-size:12px}.smartphone-body{flex:1;min-height:0;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:7px}
 .smartphone-contact{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;padding:12px;background:#211a2c;flex-shrink:0}.smartphone-contact small{letter-spacing:0;font-size:12px;display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .smartphone-date{text-align:center;letter-spacing:0}.bubble{max-width:88%;padding:9px 11px;margin:0;font-size:13px;line-height:1.35;border-radius:12px;flex-shrink:0}.bubble.incoming{align-self:flex-start;background:#30263e}.bubble.outgoing{align-self:flex-end;background:#61427d}.smartphone-options{display:grid;gap:5px;flex-shrink:0}.smartphone-options button{font-size:12px;text-align:left;padding:7px;background:#1f182c}
+/* Howard's eyesight: interfaces remain readable so glasses can always be put back on. */
+#scene #background,#scene #hands{transition:filter .25s ease}
+#scene.glasses-off #background{filter:blur(9px);transform:scale(1.035)}
+#scene.glasses-off.dim-office[data-room="office"] #background{filter:brightness(.65) blur(9px)}
+#scene.glasses-off #hands{filter:blur(3px)}
+#scene.glasses-off #hotspots{filter:blur(2px)}
+#glasses-button[aria-pressed="true"]{border-color:#b69bd4;background:#49345e}
