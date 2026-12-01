@@ -26,9 +26,9 @@ function clearCoffeeMotion(){coffeeSequence++;for(const t of coffeeTimers)clearT
 function updateCoffeeButtons(){let left=Math.max(0,Math.ceil((coffeeUntil-Date.now())/1000));for(const b of document.querySelectorAll('#actions button[data-coffee]')){b.disabled=busy||s.finished||s.hour>=18||left>0;b.textContent=left?'Кофе · '+left+' с':'Кофе'}for(const b of document.querySelectorAll('#hotspots button[aria-label="Кофе"]')){b.disabled=left>0||busy||s.finished||s.hour>=18;b.title=left?'Кофе будет доступен через '+left+' с':'Кофе'}}
 function coffee(){if(busy||s.finished||s.hour>=18)return;if(Date.now()<coffeeUntil){note('Кофе будет доступен через '+Math.ceil((coffeeUntil-Date.now())/1000)+' с.');return}clearCoffeeMotion();const seq=coffeeSequence,room=s.room,day=s.day;coffeeUntil=Date.now()+COFFEE_COOLDOWN;s.fatigue=Math.max(0,s.fatigue-18);setPose('coffee');note('Кофе. Наконец-то.');log('Выпил кофе');save();render();const h=$('hands');h.classList.add('coffee-motion');
 const stillHolding=()=>seq===coffeeSequence&&pose==='coffee'&&s.room===room&&s.day===day;
-for(const delay of [680,2240])coffeeTimers.push(setTimeout(()=>{if(stillHolding()&&typeof fx==='function')fx('sip')},delay));
+for(const delay of [750,2200])coffeeTimers.push(setTimeout(()=>{if(stillHolding()&&typeof fx==='function')fx('sip')},delay));
 coffeeTimers.push(setTimeout(()=>{if(stillHolding()){h.classList.remove('coffee-motion');h.classList.add('coffee-putdown')}},2800));
-coffeeTimers.push(setTimeout(()=>{if(stillHolding()){h.classList.remove('coffee-putdown');setPose('idle');render()}},3500));
+coffeeTimers.push(setTimeout(()=>{if(stillHolding()){h.classList.remove('coffee-putdown');if(typeof fx==='function')fx('cupdown');setPose('idle');render()}},3500));
 updateCoffeeButtons()}
 setInterval(updateCoffeeButtons,250);
 function schedule(){let p=panel('Расписание');for(const [h,t] of [[9,'Корреспонденция'],[10,'Совещание: '+topics[s.day]],[12,'Лаборатория'],[14,'Контроль башни'],[16,'Внутренние дела'],[18,'Обязательный отчёт']])p.append(el('p',(h<s.hour?'✓ ':h===s.hour?'● ':'○ ')+h+':00 — '+t));}
