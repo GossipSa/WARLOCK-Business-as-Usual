@@ -126,3 +126,15 @@ footer{justify-content:flex-end}
 @media(max-width:760px){#game-layout{display:flex;flex-direction:column;gap:0;padding:0}.game-sidebar{display:contents}#game-layout h2{display:none}#left-sidebar #status{order:0;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;padding:7px 12px;background:#100d17}#game-center{order:1;width:100%}#left-sidebar #rooms{order:2}#right-sidebar #actions{order:3}#quick-controls{order:4}#right-sidebar footer{order:5}#left-sidebar #rooms,#right-sidebar #actions,#quick-controls,#right-sidebar footer{display:flex;flex-wrap:wrap;width:100%;padding:7px 9px;gap:5px;background:#100d17} .game-sidebar button{width:auto;font-size:12px;padding:8px 10px}#game-center #howard-speech{width:100%}}
 /* Move the cup noticeably toward the first-person camera and center. */
 @keyframes howard-sip{0%{transform:translate(-50%,42%) scale(.88)}22%,42%{transform:translate(-94%,-65%) scale(1.48)}65%{transform:translate(-50%,0) scale(1)}78%,90%{transform:translate(-94%,-65%) scale(1.48)}100%{transform:translate(-50%,0) scale(1)}}
+#staff-layer{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.staff-person{position:absolute;bottom:15%;width:auto;max-width:35%;object-fit:contain;transform:translateX(-50%);filter:brightness(.70) saturate(.72) drop-shadow(0 6px 6px #0007);animation:staff-arrive .3s ease-out both}
+@keyframes staff-arrive{from{opacity:0;transform:translateX(-50%) translateY(3%)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+#scene[data-room="office"] .staff-person{bottom:8%}
+#scene[data-room="meeting"] .staff-person{bottom:19%}
+#scene[data-room="lobby"] .staff-person{bottom:27%}
+#scene[data-room="lab"] .staff-person{bottom:14%}
+#scene[data-room="control"] .staff-person{bottom:13%}
+#scene #hands{z-index:1}
+#scene #location,#scene #notice{z-index:3}
+#scene.glasses-off #staff-layer{filter:blur(8px)}
+#scene.pc-open #staff-layer,#scene.phone-open #staff-layer{visibility:hidden}
