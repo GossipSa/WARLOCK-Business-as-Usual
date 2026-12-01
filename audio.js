@@ -4,6 +4,7 @@ const soundPrefs={master:.55,ambient:.65,music:.08,effects:.48,notifications:.50
 try{Object.assign(soundPrefs,JSON.parse(localStorage.getItem('warlock-audio')||'{}'))}catch{}
 if(!localStorage.getItem('warlock-audio-v19')){soundPrefs.ambient=.65;soundPrefs.music=.08;localStorage.setItem('warlock-audio-v19','1')}
 if(!localStorage.getItem('warlock-audio-v24')){soundPrefs.ambient=.15;soundPrefs.music=.16;localStorage.setItem('warlock-audio-v24','1');localStorage.setItem('warlock-audio',JSON.stringify(soundPrefs))}
+if(!localStorage.getItem('warlock-audio-v25')){soundPrefs.master=.8;soundPrefs.ambient=.45;soundPrefs.effects=.85;soundPrefs.notifications=.75;soundPrefs.muted=false;localStorage.setItem('warlock-audio-v25','1');localStorage.setItem('warlock-audio',JSON.stringify(soundPrefs))}
 let soundCtx=null,soundMaster=null,soundBus={},noiseBuffer=null,roomNodes=[],ambientRoom='',musicTimer=null,ambientTimer=null,audioStarted=false,musicStep=0;
 const saveSound=()=>localStorage.setItem('warlock-audio',JSON.stringify(soundPrefs));
 function audioInit(){
@@ -14,12 +15,12 @@ function audioInit(){
  updateSound();return true}catch{return false}
 }
 function updateSound(){if(!soundCtx)return;let t=soundCtx.currentTime; soundMaster.gain.setTargetAtTime(soundPrefs.muted||document.hidden?0:soundPrefs.master,t,.07);for(const k of Object.keys(soundBus))soundBus[k].gain.setTargetAtTime(soundPrefs[k],t,.07)}
-function tone(hz,dur=.15,vol=.09,delay=0,type='sine',bus='effects',endHz=hz){if(!audioStarted||!soundCtx||document.hidden)return;let t=soundCtx.currentTime+delay,o=soundCtx.createOscillator(),g=soundCtx.createGain();o.type=type;o.frequency.setValueAtTime(hz,t);o.frequency.exponentialRampToValueAtTime(Math.max(1,endHz),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),t+Math.min(.035,dur*.25));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(soundBus[bus]);o.start(t);o.stop(t+dur+.02);o.onended=()=>{o.disconnect();g.disconnect()}}
-function hiss(dur=.15,vol=.06,hz=1000,delay=0,kind='bandpass',bus='effects'){if(!audioStarted||!soundCtx||document.hidden)return;let t=soundCtx.currentTime+delay,n=soundCtx.createBufferSource(),f=soundCtx.createBiquadFilter(),g=soundCtx.createGain();n.buffer=noiseBuffer;f.type=kind;f.frequency.value=hz;f.Q.value=.7;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.min(.025,dur*.2));g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(f);f.connect(g);g.connect(soundBus[bus]);n.start(t,Math.random()*Math.max(0,2.7-dur));n.stop(t+dur+.02);n.onended=()=>{n.disconnect();f.disconnect();g.disconnect()}}
-const coffeeSamples={sip:new Audio('assets/sip.wav?v=24'),cupdown:new Audio('assets/cupdown.wav?v=24')};
-for(const a of Object.values(coffeeSamples))a.preload='auto';
-function playCoffeeSound(key){if(document.hidden||soundPrefs.muted||!$('main-menu').hidden)return;let a=coffeeSamples[key];a.volume=Math.min(1,soundPrefs.master*soundPrefs.effects*1.6);a.currentTime=0;a.play().catch(()=>{})}
-function stopCoffeeSounds(){for(const a of Object.values(coffeeSamples)){a.pause();a.currentTime=0}}
+function tone(hz,dur=.15,vol=.09,delay=0,type='sine',bus='effects',endHz=hz){if(!audioStarted||!soundCtx||document.hidden)return;let t=soundCtx.currentTime+delay,o=soundCtx.createOscillator(),g=soundCtx.createGain();o.type=type;o.frequency.setValueAtTime(hz,t);o.frequency.exponentialRampToValueAtTime(Math.max(1,endHz),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,Math.min(.6,vol*(bus==='effects'?2.4:bus==='notifications'?1.5:1))),t+Math.min(.035,dur*.25));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(soundBus[bus]);o.start(t);o.stop(t+dur+.02);o.onended=()=>{o.disconnect();g.disconnect()}}
+function hiss(dur=.15,vol=.06,hz=1000,delay=0,kind='bandpass',bus='effects'){if(!audioStarted||!soundCtx||document.hidden)return;let t=soundCtx.currentTime+delay,n=soundCtx.createBufferSource(),f=soundCtx.createBiquadFilter(),g=soundCtx.createGain();n.buffer=noiseBuffer;f.type=kind;f.frequency.value=hz;f.Q.value=.7;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.min(.6,vol*(bus==='effects'?2.4:1)),t+Math.min(.025,dur*.2));g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(f);f.connect(g);g.connect(soundBus[bus]);n.start(t,Math.random()*Math.max(0,2.7-dur));n.stop(t+dur+.02);n.onended=()=>{n.disconnect();f.disconnect();g.disconnect()}}
+const coffeeSamples={};const coffeeSources=new Set();let coffeeLoading=null;
+function loadCoffeeSamples(){if(!soundCtx)return; if(!coffeeLoading){let ctx=soundCtx;coffeeLoading=Promise.all(['sip','cupdown'].map(async k=>{try{let r=await fetch('assets/'+k+'.wav?v=24');if(!r.ok)throw Error(r.status);coffeeSamples[k]=await ctx.decodeAudioData(await r.arrayBuffer())}catch(e){console.warn('Coffee sample unavailable:',k,e)}}))}return coffeeLoading}
+function playCoffeeSound(key){if(document.hidden||soundPrefs.muted||!$('main-menu').hidden||!soundCtx)return;let ctx=soundCtx;let play=()=>{if(ctx!==soundCtx||document.hidden||soundPrefs.muted||!$('main-menu').hidden)return;let buffer=coffeeSamples[key];if(!buffer){if(key==='sip'){hiss(.35,.38,1200);tone(120,.18,.16,.22,'sine','effects',60)}else{tone(450,.24,.25,0,'triangle');tone(1120,.11,.14)}return}let src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buffer;g.gain.value=2.2;src.connect(g);g.connect(soundBus.effects);coffeeSources.add(src);src.onended=()=>{coffeeSources.delete(src);src.disconnect();g.disconnect()};src.start()};if(coffeeSamples[key])play();else Promise.resolve(loadCoffeeSamples()).then(play)}
+function stopCoffeeSounds(){for(const src of coffeeSources){try{src.stop()}catch{}}coffeeSources.clear()}
 function fx(name){switch(name){
  case 'click':tone(680,.055,.028,0,'triangle','effects',430);break;
  case 'key':hiss(.045,.07,1900);tone(300,.035,.025,0,'triangle');break;
@@ -47,20 +48,20 @@ function hum(hz,vol,type='sine'){let n=soundCtx.createOscillator(),g=soundCtx.cr
 function activeRoom(){return document.hidden||!$('main-menu').hidden||s.finished?'':s.room}
 function syncRoom(){if(!audioStarted||!soundCtx)return;musicPulse();let room=activeRoom();if(room===ambientRoom)return;stopRoom();if(!room)return;ambientRoom=room;
  switch(room){
- case 'office':loopNoise(230,.012);break;
- case 'meeting':loopNoise(450,.010);break;
- case 'lab':loopNoise(780,.018);break;
- case 'control':loopNoise(160,.045);break;
- case 'lobby':loopNoise(620,.010);break;
+ case 'office':loopNoise(480,.11);break;
+ case 'meeting':loopNoise(650,.075);break;
+ case 'lab':loopNoise(1000,.13);break;
+ case 'control':loopNoise(260,.16);hum(64,.035);break;
+ case 'lobby':loopNoise(850,.065);break;
  }
 }
 function ambientDetail(){/* No repetitive incidental sounds over the soundtrack. */}
 // User's Howard theme replaces the synthesized music, not the room effects.
 const howardTheme=new Audio('assets/howard-theme.mp3?v=23');howardTheme.loop=true;howardTheme.preload='metadata';
 function musicPulse(){howardTheme.volume=Math.max(0,Math.min(1,soundPrefs.master*soundPrefs.music));if(!audioStarted||document.hidden||soundPrefs.muted||!$('main-menu').hidden||s.finished||!soundPrefs.music||!soundPrefs.master){howardTheme.pause();return}if(howardTheme.paused)howardTheme.play().catch(()=>{})}
-async function unlockSound(){if(!audioInit())return;try{await soundCtx.resume()}catch{}if(soundCtx.state!=='running')return;if(!audioStarted){audioStarted=true;syncRoom();musicPulse();}updateSound();syncRoom();musicPulse()}
+async function unlockSound(){if(!audioInit())return;try{await soundCtx.resume()}catch{}if(soundCtx.state!=='running')return;loadCoffeeSamples();if(!audioStarted){audioStarted=true;syncRoom();musicPulse();}updateSound();syncRoom();musicPulse()}
 document.addEventListener('pointerdown',unlockSound);document.addEventListener('keydown',unlockSound);document.addEventListener('visibilitychange',()=>{updateSound();syncRoom();if(document.hidden){stopCoffeeSounds();soundCtx?.suspend().catch(()=>{})}else if(audioStarted)unlockSound()});
-window.addEventListener('pagehide',()=>{stopCoffeeSounds();howardTheme.pause();if(soundMaster&&soundCtx){soundMaster.gain.cancelScheduledValues(soundCtx.currentTime);soundMaster.gain.value=0}stopRoom();clearInterval(musicTimer);clearInterval(ambientTimer);if(soundCtx)soundCtx.close().catch(()=>{});soundCtx=null;audioStarted=false;soundBus={}});window.addEventListener('pageshow',e=>{if(e.persisted)unlockSound()});
+window.addEventListener('pagehide',()=>{stopCoffeeSounds();howardTheme.pause();if(soundMaster&&soundCtx){soundMaster.gain.cancelScheduledValues(soundCtx.currentTime);soundMaster.gain.value=0}stopRoom();clearInterval(musicTimer);clearInterval(ambientTimer);if(soundCtx)soundCtx.close().catch(()=>{});soundCtx=null;coffeeLoading=null;audioStarted=false;soundBus={}});window.addEventListener('pageshow',e=>{if(e.persisted)unlockSound()});
 function renderAudioSettings(root){let wrap=el('div','');wrap.className='warlock-audio-settings';let mute=btn(soundPrefs.muted?'Включить звук':'Выключить звук',()=>{soundPrefs.muted=!soundPrefs.muted;saveSound();updateSound();musicPulse();mute.textContent=soundPrefs.muted?'Включить звук':'Выключить звук'});wrap.append(mute);for(const [k,name] of [['master','Общая громкость'],['music','Музыка'],['ambient','Окружение'],['effects','Действия'],['notifications','Уведомления']]){let row=el('label',''),value=el('span',Math.round(soundPrefs[k]*100)+'%'),slider=el('input','');slider.type='range';slider.min=0;slider.max=100;slider.value=Math.round(soundPrefs[k]*100);row.append(el('span',name),slider,value);slider.oninput=()=>{soundPrefs[k]=Number(slider.value)/100;value.textContent=slider.value+'%';saveSound();updateSound();musicPulse()};wrap.append(row)}let test=btn('Проверить звуки',()=>{unlockSound().then(()=>{fx('calendar');setTimeout(()=>fx('coffee'),400)})});wrap.append(test);root.append(wrap)}
 // Reuse existing events without changing their gameplay logic.
 ping=function(){if(pc.sound)fx('calendar')};
