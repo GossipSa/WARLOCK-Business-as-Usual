@@ -56,3 +56,7 @@
 .menu-rules .menu-content,.menu-confirm .menu-content{box-sizing:border-box;height:100%;min-height:0}
 .menu-rules .tutorial-nav,.menu-rules .tutorial-top{flex-shrink:0;position:relative;z-index:5}
 .menu-confirm .menu-content{position:relative;margin:auto;background:#160f22ef;border:1px solid #66517f;padding:24px;width:min(560px,90%);top:50%;transform:translateY(-50%)}
+/* Explicit viewport dimensions: grid intrinsic sizing must not collapse the frame. */
+#main-menu{display:flex;align-items:center;justify-content:center}
+#main-menu .menu-frame{flex:none;width:min(1100px,calc(100vw - 24px),calc((100dvh - 24px)*16/9));height:auto;aspect-ratio:16/9;min-width:0;min-height:0}
+@media(max-width:600px) and (orientation:portrait){#main-menu .menu-frame{width:calc(100vw - 24px);height:calc(100dvh - 24px);aspect-ratio:auto}}
