@@ -86,3 +86,13 @@
 #howard-speech img{width:44px;height:54px;object-fit:contain;object-position:center;background:#17121e}
 @media(max-width:650px){#howard-speech img{width:36px;height:45px}}
 .warlock-audio-settings{display:grid;gap:8px;max-width:560px;width:100%;margin:12px auto;overflow:auto;min-height:0}.warlock-audio-settings label{display:grid;grid-template-columns:minmax(90px,1fr) minmax(70px,1.5fr) 42px;align-items:center;gap:8px;font-size:13px}.warlock-audio-settings input{width:100%;accent-color:#b89bd6}.warlock-audio-settings button{margin:0}.menu-settings .menu-content{overflow:auto;justify-content:flex-start;gap:6px}.menu-settings .menu-content>button{flex-shrink:0;align-self:flex-start}.menu-settings .menu-content h1{margin:6px 0}
+/* Preserve motion as well as vision transitions; the former filter-only declaration disabled movement. */
+#scene #hands{transition:filter .25s ease,transform .35s ease,opacity .2s ease}
+#scene #hands.lift{transform:translate(-50%,-12%) scale(1.07)}
+#scene #hands[data-pose="coffee"].coffee-motion{animation:howard-sip 2.8s ease-in-out both;transform-origin:50% 65%}
+@keyframes howard-sip{0%{transform:translate(-50%,35%) scale(.91)}22%{transform:translate(-55%,-15%) scale(1.14)}42%{transform:translate(-55%,-15%) scale(1.14)}65%{transform:translate(-50%,0) scale(1)}78%{transform:translate(-55%,-12%) scale(1.11)}90%{transform:translate(-55%,-12%) scale(1.11)}100%{transform:translate(-50%,0) scale(1)}}
+#scene #hands[data-pose="coffee"].coffee-putdown{animation:howard-cup-away .7s ease-in both}
+@keyframes howard-cup-away{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,60%);opacity:0}}
+#game.vision-blur #panel,#game.vision-blur #computer,#game.vision-blur #smartphone-overlay .smartphone,#game.vision-blur #notice,#game.vision-blur #location,#game.vision-blur #howard-speech,#game.vision-blur #clock,#game.vision-blur #status,#game.vision-blur #reminder{filter:blur(4px)}
+#game.vision-blur header button:not(#glasses-button),#game.vision-blur #rooms,#game.vision-blur #actions,#game.vision-blur footer button{filter:blur(2.5px)}
+#game #glasses-button{position:relative;z-index:31;filter:none}
