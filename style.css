@@ -2,7 +2,7 @@
 /* Foreground sprites are anchored by their wrist edge, not the transparent canvas. */
 #scene{container-type:size}
 #hands{height:auto;width:auto;max-width:48%;max-height:53%;bottom:-1%;left:50%;object-fit:contain;object-position:center bottom;transform:translateX(-50%)}
-#hands[data-pose="idle"]{width:37%;max-height:35%;bottom:-12%;max-width:none;transform:translateX(-50%) scaleY(.78);transform-origin:center bottom}
+#hands[data-pose="idle"]{width:37%;max-height:35%;bottom:-12%;max-width:none;transform:translateX(-50%);transform-origin:center bottom}
 #hands[data-pose="coffee"],#hands[data-pose="pen"],#hands[data-pose="flask"],#hands[data-pose="tube"],#hands[data-pose="petri"],#hands[data-pose="pipette"],#hands[data-pose="sample"]{left:72%;max-width:42%;max-height:55%;bottom:-7%}
 #hands[data-pose="pen"]{max-height:40%;bottom:-8%;left:65%}
 #hands[data-pose="phone"],#hands[data-pose="badge"]{left:35%;max-height:58%;bottom:-6%}
@@ -10,3 +10,10 @@
 #scene[data-room="lobby"] #hands[data-pose="idle"]{visibility:hidden}
 #hands.lift{transform:translate(-50%,-12%) scale(1.07)}
 @media(max-width:650px){#hands[data-pose="idle"]{width:55%;bottom:-9%}#hands:not([data-pose="idle"]){max-width:65%;max-height:48%}}
+
+/* Match the desk plane and preserve the original aspect ratio. */
+#scene #hands[data-pose="idle"]{width:44%;height:auto;max-height:none;bottom:-13%;left:50%;transform:translateX(-50%);filter:brightness(.76) drop-shadow(0 5px 5px #0008)}
+#scene[data-room="meeting"] #hands[data-pose="idle"]{width:43%;bottom:-12%}
+#scene[data-room="lab"] #hands[data-pose="idle"]{visibility:hidden}
+#scene[data-room="control"] #hands[data-pose="idle"]{width:40%;bottom:-13%}
+@media(max-width:650px){#scene #hands[data-pose="idle"]{width:53%;bottom:-8%}}
