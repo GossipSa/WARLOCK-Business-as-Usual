@@ -7,7 +7,7 @@ const telegramBrowser=/Telegram|TelegramWebview/i.test(navigator.userAgent)||!!w
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;deviceLayout()});
 window.addEventListener('appinstalled',()=>{installPrompt=null;deviceLayout()});
-const compactDevice=()=>phoneDevice()&&matchMedia('(orientation:portrait)').matches;
+const compactDevice=()=>phoneDevice();
 function deviceLayout(){
  let phone=phoneDevice(),tablet=touchDevice()&&!phone,blocked=compactDevice();
  document.documentElement.classList.toggle('phone-device',phone);
@@ -16,7 +16,7 @@ function deviceLayout(){
  const notice=$('device-notice');notice.hidden=!blocked;
  document.body.classList.toggle('phone-blocked',blocked);
  if(blocked){$('game').inert=true;menu.inert=true;save()}else{menu.inert=false;$('game').inert=!menu.hidden}
- const install=$('install-app');if(install)install.hidden=installed()||!touchDevice();
+ const install=$('install-app');if(install)install.hidden=installed()||!tablet;
 }
 function installHelp(){
  let p=$('install-guide');p.hidden=false;
@@ -30,5 +30,5 @@ const deviceSample=monitorSample;monitorSample=function(){if(!compactDevice())de
 window.addEventListener('resize',deviceLayout);window.addEventListener('orientationchange',deviceLayout);
 matchMedia('(display-mode:standalone)').addEventListener?.('change',deviceLayout);
 deviceLayout();
-if(mobileEntry&&telegramBrowser&&!installed())installHelp();
+if(mobileEntry&&telegramBrowser&&!installed()&&!phoneDevice())installHelp();
 if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register(new URL('sw.js',document.baseURI).href).catch(()=>{});

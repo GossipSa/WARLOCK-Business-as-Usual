@@ -194,3 +194,24 @@ footer{justify-content:flex-end}
 .phone-device #right-sidebar>h2{position:static;transform:none}.phone-device #right-sidebar #actions{align-items:stretch}
 .phone-device #right-sidebar{overflow:visible!important}
 .phone-device #install-app{bottom:max(5px,env(safe-area-inset-bottom));right:max(5px,env(safe-area-inset-right))}
+/* Tablet: lock the app viewport; only individual content surfaces scroll. */
+html.tablet-device,html.tablet-device body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tablet-device #game{height:100dvh;min-height:0;max-height:100dvh;overflow:hidden}
+.tablet-device #game>header{flex:0 0 auto;position:relative;z-index:20;flex-wrap:nowrap}
+.tablet-device #game-layout{min-height:0;height:0;flex:1;overflow:hidden;align-items:stretch}
+.tablet-device #game-layout .game-sidebar{min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;align-self:stretch}
+.tablet-device #game-layout .game-sidebar>*{flex:0 0 auto;min-height:0}
+.tablet-device #right-sidebar>h2,.tablet-device #left-sidebar>h2{position:static}
+.tablet-device #game-center{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center}
+.tablet-device #game-center #scene{flex:0 0 auto;width:100%;max-height:none}
+.tablet-device #game-center #howard-speech{flex:0 0 auto}
+.tablet-device #game-center>#panel.conference-docked{min-height:100px;max-height:40dvh!important;flex:0 0 auto;overflow-y:auto;overscroll-behavior:contain}
+.tablet-device #game-center:has(>#panel.conference-docked:not([hidden])) #scene{max-height:min(42dvh,100%)}
+.tablet-device #panel:not(.conference-docked),.tablet-device #computer,.tablet-device #book-overlay{position:fixed!important;inset:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;max-height:none!important;overscroll-behavior:contain}
+.tablet-device #computer .pc-bar{flex:0 0 auto;position:relative}
+.tablet-device #computer .pc-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.tablet-device .reading-book,.tablet-device .menu-content{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.tablet-device #game-center:has(#panel:not([hidden]):not(.conference-docked)),.tablet-device #game-center:has(#computer:not([hidden])),.tablet-device #game-center:has(#book-overlay:not([hidden])){overflow:visible}
+.tablet-device #scene{container-type:normal}
+.tablet-device #scene:has(#panel:not([hidden]):not(.conference-docked)),.tablet-device #scene.pc-open,.tablet-device #scene.book-open{isolation:auto;overflow:visible;z-index:40}
+@media (orientation:portrait){.tablet-device #game-layout{grid-template-rows:minmax(0,55%) minmax(0,1fr);grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.tablet-device #game-center{grid-row:1;grid-column:1/-1}.tablet-device #left-sidebar,.tablet-device #right-sidebar{grid-row:2}.tablet-device #game-center #scene{width:min(100%,calc((55dvh - 70px)*16/9))}.tablet-device #game-center #howard-speech{width:100%}}
