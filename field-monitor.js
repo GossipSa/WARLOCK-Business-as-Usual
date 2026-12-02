@@ -19,4 +19,4 @@ const conferenceOriginalDraw=conferenceDraw;
 const monitorPanel=panel;panel=function(title){let p=$('panel');if(p.parentElement!==$('scene'))$('scene').append(p);return monitorPanel(title)};
 conferenceDraw=function(){conferenceOriginalDraw();let p=$('panel');if(meetingSession&&!p.hidden){$('game-center').append(p);p.classList.add('conference-panel','conference-docked')}};
 const conferenceClose=closePanel;closePanel=function(){conferenceClose();let p=$('panel');if(p.hidden){$('scene').append(p);p.classList.remove('conference-docked')}};
-setInterval(monitorSample,750);
+setInterval(()=>monitorSample(),750);
