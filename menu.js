@@ -23,8 +23,10 @@ tutorialPages.push(
  ['Инструктаж · Ответственность','office2','Следите за усталостью, стабильностью башни, лояльностью и репутацией. Финансовый терминал показывает бюджет и обязательства. Не расходуйте средства без проверки резерва.\n\nАномальное воздействие на Говарда не всегда очевидно. В научном разделе компьютера доступны наблюдения медицинской службы. При необычных явлениях сверяйтесь с журналом и при необходимости прервите контакт с образцами.\n\nВажнее всего не количество подписей, а понимание происходящего. Сопоставляйте документы и наблюдения. При необходимости возвращайтесь к инструкции через главное меню или кнопку «Справка» в игре.\n\nУдачного рабочего дня, мистер Говард.']
 );
 let tutorialIndex=0,starting=false;
-function enterGame(){menu.hidden=true;$('game').inert=false;localStorage.setItem('warlock-started','1');if(events[s.hour]&&!s.finished)showReminder()}
-function resetAndEnter(){localStorage.removeItem('warlock-v1');localStorage.setItem('warlock-started','1');sessionStorage.setItem('warlock-new-game','yes');location.reload()}
+function enterGame(){menu.hidden=true;$('game').inert=false;slotStarted=true;save();if(events[s.hour]&&!s.finished)showReminder()}
+let selectedSlot=activeSlot,slotMode='continue';
+function switchSlot(i,reset=false){if(!validSlot(i))return;save();if(reset)localStorage.removeItem(slotKeys(i));localStorage.setItem('warlock-active-slot',String(i));sessionStorage.setItem('warlock-new-game','yes');location.reload()}
+function resetAndEnter(){switchSlot(selectedSlot,true)}
 function menuPage(page='home'){
  hideReminder();menu.hidden=false;$('game').inert=true;menu.replaceChildren();menu.className='menu-'+page;
  const frame=el('section','');frame.className='menu-frame';menu.append(frame);
@@ -33,15 +35,24 @@ function menuPage(page='home'){
  const picture=el('img','');picture.className='menu-cover';picture.alt='WARLOCK: Business as Usual';picture.src='assets/cover.webp?v=8';picture.onerror=()=>{picture.hidden=true;menu.classList.add('cover-missing')};frame.prepend(picture);
  let logo=el('div','');logo.className='menu-logo';logo.append(el('small','GOSSIP SAINTFOUR PRESENTS'),el('h1','WARLOCK'),el('h2','BUSINESS AS USUAL'),el('p','Ten working days. No excuses.'));content.append(logo);
  const actions=el('div','');actions.className='menu-actions';
- const hasSave=localStorage.getItem('warlock-started')==='1'||s.day>0||s.hour>9||s.logs.length>0;
- actions.append(btn('Новая игра',()=>{starting=true;tutorialIndex=0;menuPage('rules')}),btn('Продолжить',enterGame,!hasSave),btn('Правила и инструктаж',()=>{starting=false;tutorialIndex=0;menuPage('rules')}),btn('Настройки',()=>menuPage('settings')));content.append(actions);return}
+ const hasSave=[1,2,3].some(i=>!!readSlot(i));
+ actions.append(btn('Новая игра',()=>{slotMode='new';menuPage('slots')}),btn('Продолжить',()=>{slotMode='continue';menuPage('slots')},!hasSave),btn('Правила и инструктаж',()=>{starting=false;tutorialIndex=0;menuPage('rules')}),btn('Настройки',()=>menuPage('settings')));content.append(actions);return}
+ if(page==='slots'){
+ content.append(btn('← Главное меню',()=>menuPage()),el('h1',slotMode==='new'?'Выберите слот для новой игры':'Выберите сохранение'));
+ const list=el('div','');list.className='save-slots';content.append(list);
+ for(let i=1;i<=3;i++){let saved=readSlot(i),d=saved?.data,card=el('section','');card.className='save-slot';
+ card.append(el('small','СЛОТ 0'+i+(i===activeSlot&&d?' · ТЕКУЩИЙ':'')),el('h2',d?(d.finished?'Кампания завершена':'День '+(d.day+1)+' / 10 · '+d.hour+':'+String(d.minute||0).padStart(2,'0')):'Свободный слот'));
+ if(d){card.append(el('p',(rooms[d.room]||'Кабинет')+' · Исследований: '+(d.research||0)),el('p','Сохранено: '+new Date(saved.updated).toLocaleString('ru-RU')));}
+ card.append(btn(slotMode==='new'?(d?'Начать заново':'Новая игра'):'Загрузить',()=>{selectedSlot=i;if(slotMode==='continue'){if(i===activeSlot)enterGame();else switchSlot(i);return}starting=true;tutorialIndex=0;menuPage('rules')},slotMode==='continue'&&!d));list.append(card)}
+ return
+ }
  if(page==='rules'){
  const [title,bg,copy]=tutorialPages[tutorialIndex];frame.style.backgroundImage='url(assets/'+bg+'.png)';
  let top=el('div','');top.className='tutorial-top';top.append(el('small','WARLOCK / ВВОДНЫЙ ИНСТРУКТАЖ'),btn('× В меню',()=>menuPage()));content.append(top);
  let card=el('div','');card.className='tutorial-card';card.append(el('h1',title),el('p',copy));content.append(card);
- let nav=el('div','');nav.className='tutorial-nav';nav.append(btn('Назад',()=>{tutorialIndex--;menuPage('rules')},tutorialIndex===0),el('span',(tutorialIndex+1)+' / '+tutorialPages.length),btn(tutorialIndex===tutorialPages.length-1?(starting?'Начать игру':'Готово'):'Далее',()=>{if(tutorialIndex<tutorialPages.length-1){tutorialIndex++;menuPage('rules')}else if(starting){if(s.day>0||s.hour>9||s.logs.length>0){menuPage('confirm')}else resetAndEnter()}else menuPage()}));content.append(nav);return
+ let nav=el('div','');nav.className='tutorial-nav';nav.append(btn('Назад',()=>{tutorialIndex--;menuPage('rules')},tutorialIndex===0),el('span',(tutorialIndex+1)+' / '+tutorialPages.length),btn(tutorialIndex===tutorialPages.length-1?(starting?'Начать игру':'Готово'):'Далее',()=>{if(tutorialIndex<tutorialPages.length-1){tutorialIndex++;menuPage('rules')}else if(starting){if(readSlot(selectedSlot)){menuPage('confirm')}else resetAndEnter()}else menuPage()}));content.append(nav);return
  }
- if(page==='confirm'){content.append(el('h1','Начать новую игру?'),el('p','Текущий прогресс будет удалён.'),btn('Начать заново',resetAndEnter),btn('Отмена',()=>menuPage('rules')));return}
+ if(page==='confirm'){content.append(el('h1','Начать новую игру?'),el('p','Будет перезаписан только слот '+selectedSlot+'. Остальные сохранения останутся без изменений.'),btn('Начать заново',resetAndEnter),btn('Отмена',()=>menuPage('rules')));return}
  content.append(btn('← Главное меню',()=>menuPage()),el('h1','Настройки'),btn('Звуки уведомлений: '+(pc.sound?'вкл':'выкл'),()=>{pc.sound=!pc.sound;save();menuPage('settings')}),btn('Проверить сигнал',ping));if(window.renderAudioSettings)renderAudioSettings(content);
 }
 $('menu-button').onclick=()=>{if(!busy){save();menuPage()}};

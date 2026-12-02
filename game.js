@@ -5,9 +5,20 @@ const WORK_END=22;
 const days=['Понедельник','Вторник','Среда','Четверг','Пятница'];
 const topics=['Закупка канцелярии','Расходы на кофе','Корпоративный дресс-код','Приглашение на батл','Состояние башни','Жалобы на руководство','Новая партия образцов','Пропавший пропуск','Внутреннее расследование','Итоги двух недель'];
 const fresh=()=>({day:0,hour:9,room:'office',stability:85,fatigue:15,gate:false,activity:20,logs:[],reports:[],done:[],research:0,finished:false});
-let s;try{s=JSON.parse(localStorage.getItem('warlock-v1'))||fresh()}catch{s=fresh()}
+const slotKeys=i=>'warlock-slot-'+i;
+const validSlot=i=>[1,2,3].includes(Number(i));
+let activeSlot=Number(localStorage.getItem('warlock-active-slot'))||1;
+if(!validSlot(activeSlot))activeSlot=1;
+if(!localStorage.getItem('warlock-slots-migrated')){
+ const old=localStorage.getItem('warlock-v1');
+ if(old&&!localStorage.getItem(slotKeys(1))){try{let data=JSON.parse(old);if(data&&(localStorage.getItem('warlock-started')==='1'||data.day>0||data.hour>9||data.logs?.length))localStorage.setItem(slotKeys(1),JSON.stringify({data,updated:Date.now()}))}catch{}}
+ localStorage.setItem('warlock-slots-migrated','1');
+}
+function readSlot(i){try{return JSON.parse(localStorage.getItem(slotKeys(i))||'null')}catch{return null}}
+let slotStarted=!!readSlot(activeSlot);
+let s=readSlot(activeSlot)?.data||fresh();
 s.flags??={};s.loyalty??=75;s.reputation??=80;s.audit??=[];s.budget??=100;let pose='idle',busy=false,meetingIndex=0,meetingOpen=false;
-const save=()=>localStorage.setItem('warlock-v1',JSON.stringify(s));
+const save=()=>{if(slotStarted)localStorage.setItem(slotKeys(activeSlot),JSON.stringify({data:s,updated:Date.now()}))};
 function el(tag,txt){let e=document.createElement(tag);e.textContent=txt;return e}
 function btn(txt,fn,disabled=false){let b=el('button',txt);b.disabled=disabled;b.onclick=fn;return b}
 function note(txt){$('notice').textContent=txt}
