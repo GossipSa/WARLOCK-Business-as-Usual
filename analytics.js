@@ -10,7 +10,7 @@ if(!player){player=crypto.randomUUID();localStorage.setItem(playerKey,player)}
 const session=crypto.randomUUID(), platform=phoneDevice()?'phone':touchDevice()?'tablet':'desktop';
 let active=0, last=performance.now(), running=false, lastDay=0, finished=false, reported=0, errors=0;
 function send(event,day=null){
-const data={player_id:player,session_id:session,event,day,active_seconds:Math.floor(active/1000),platform,version:'54'};
+const data={player_id:player,session_id:session,event,day,active_seconds:Math.floor(active/1000),platform,version:'55'};
 fetch(url,{method:'POST',headers:{apikey:key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(data),keepalive:true}).catch(()=>{});
 }
 function tick(){

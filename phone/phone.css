@@ -1,0 +1,73 @@
+/* Isolated phone preview. Existing game nodes, IDs and handlers are retained. */
+html.phone-preview,html.phone-preview body{height:100%;width:100%;margin:0;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.phone-preview #game{height:100dvh;min-height:0;max-height:100dvh;max-width:680px;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.phone-preview #game>header{flex:0 0 auto;padding:7px 10px;gap:6px;flex-wrap:wrap;justify-content:space-between}
+.phone-preview header b{font-size:17px;letter-spacing:.13em}.phone-preview #clock{font-size:12px}.phone-preview #header-controls{display:flex;flex-wrap:wrap;gap:4px}
+.phone-preview #game #game-layout{display:flex;flex-direction:column;flex:1;min-height:0;height:0;overflow:hidden;padding:0;gap:0;align-items:stretch}
+.phone-preview #game #game-center{order:0;display:flex;flex-direction:column;flex:0 0 auto;width:100%;min-height:0;max-height:52dvh;align-self:stretch;justify-content:flex-start;overflow:visible}
+.phone-preview #game #game-center #scene{width:100%;aspect-ratio:16/9;min-height:0;height:auto;max-height:32dvh;flex:none;container-type:normal;isolation:auto}
+.phone-preview #background{object-fit:contain;background:#15101d}
+.phone-preview #game-center #howard-speech{min-height:0;max-height:86px;padding:6px 9px;overflow:auto;flex:none;font-size:12px}
+.phone-preview #howard-speech img{max-height:48px;width:auto}
+.phone-preview #game-layout .game-sidebar{order:1;display:none;flex:1;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border-radius:0;padding:10px;gap:7px;width:100%;-webkit-overflow-scrolling:touch}
+.phone-preview[data-phone-tab="rooms"] #game-layout #left-sidebar,.phone-preview[data-phone-tab="status"] #game-layout #left-sidebar,.phone-preview[data-phone-tab="actions"] #game-layout #right-sidebar,.phone-preview[data-phone-tab="tasks"] #game-layout #right-sidebar{display:flex}
+.phone-preview #game-layout .game-sidebar>h2{display:none}
+.phone-preview[data-phone-tab="rooms"] #status,.phone-preview[data-phone-tab="status"] #rooms,.phone-preview[data-phone-tab="tasks"] #actions{display:none}
+.phone-preview #rooms,.phone-preview #actions,.phone-preview #quick-controls,.phone-preview #right-sidebar footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0;background:transparent;min-height:0;flex:none}
+.phone-preview #game-layout .game-sidebar button,.phone-preview #phone-nav button{min-height:44px;font-size:14px;padding:10px;white-space:normal;text-align:center;width:100%}
+.phone-preview #status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:none}
+.phone-preview #phone-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px;flex:none;background:#171020;border-top:1px solid #554467;z-index:10}
+.phone-preview #phone-nav button{padding:7px 2px;font-size:12px;border-color:transparent;background:transparent}
+.phone-preview #phone-nav button[aria-pressed="true"]{background:#53376d;color:white}
+.phone-preview #panel:not(.conference-docked),.phone-preview #computer,.phone-preview #book-overlay{position:fixed!important;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;transform:none!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;z-index:100!important;border-radius:0!important;overflow:auto;overscroll-behavior:contain}
+.phone-preview.phone-modal #scene{overflow:visible;z-index:40}
+.phone-preview #computer:not([hidden]){display:flex;flex-direction:column;overflow:hidden}
+.phone-preview .pc-bar{flex:none;flex-wrap:wrap!important;padding:8px;gap:5px}.phone-preview .pc-bar span{margin-left:0}.phone-preview .pc-bar button{min-height:40px;font-size:12px}
+.phone-preview .pc-body{min-height:0;flex:1;overflow:auto;padding:10px;font-size:14px;overflow-wrap:anywhere}
+.phone-preview .pc-body button,.phone-preview #panel button,.phone-preview #book-overlay button{min-height:42px;font-size:14px;white-space:normal;max-width:100%}
+.phone-preview #panel h2,.phone-preview #game-layout .pc-body h2{display:block;font-size:20px}
+.phone-preview .pc-body img,.phone-preview #panel img,.phone-preview #panel svg,.phone-preview #panel canvas{max-width:100%;height:auto}
+.phone-preview .pc-grid,.phone-preview .personal-grid,.phone-preview .camera-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.phone-preview .pc-split,.phone-preview .mail-layout{grid-template-columns:minmax(0,1fr)}
+.phone-preview .os-letter{padding:14px;margin:6px 0}.phone-preview .os-letter p{font-size:15px;line-height:1.55}.phone-preview .os-letter h2{font-size:20px}
+.phone-preview input,.phone-preview textarea,.phone-preview select{font-size:16px!important;max-width:100%}
+.phone-preview #panel:not(.conference-docked){padding:12px}
+.phone-preview #game-center>#panel.conference-docked{max-height:42dvh!important;overflow:auto!important;padding:9px!important;min-height:0;flex:1}
+.phone-preview.phone-meeting #game #game-center{flex:1;max-height:none;overflow:hidden}
+.phone-preview.phone-meeting #game #game-center #scene{max-height:30dvh}
+.phone-preview.phone-meeting #game-layout .game-sidebar{flex:0 1 auto;max-height:23dvh}
+.phone-preview #main-menu .menu-frame{width:min(100vw,680px);height:100dvh;min-height:0;aspect-ratio:auto}
+.phone-preview .menu-content{overflow:auto;max-height:100%;overscroll-behavior:contain}
+.phone-preview #reminder{max-width:calc(100vw - 20px)}
+.phone-preview #book-overlay .reading-book{max-width:100%;width:100%;max-height:100%;overflow:auto}
+.phone-preview #location{font-size:11px;top:7px;left:7px;padding:5px 8px}
+.phone-preview #notice{font-size:11px;bottom:5px;left:5px}
+@media (orientation:landscape) and (max-height:520px){.phone-preview #game{max-width:none}.phone-preview #game #game-layout{display:grid;grid-template-columns:55% 45%;grid-template-rows:minmax(0,1fr)}.phone-preview #game #game-center{max-height:none;grid-column:1;grid-row:1;overflow:auto}.phone-preview #game #game-center #scene{max-height:57dvh}.phone-preview #game-layout .game-sidebar{grid-column:2;grid-row:1;max-height:none}.phone-preview #phone-nav{padding:2px}.phone-preview #phone-nav button{min-height:36px}}
+
+/* Exclusive tabs override legacy desktop and phone selectors. */
+.phone-preview #game #game-layout #left-sidebar #status,
+.phone-preview #game #game-layout #left-sidebar #rooms,
+.phone-preview #game #game-layout #right-sidebar #actions,
+.phone-preview #game #game-layout #right-sidebar #quick-controls,
+.phone-preview #game #game-layout #right-sidebar footer,
+.phone-preview #game #game-layout #right-sidebar #phone-tasks{display:none!important}
+.phone-preview[data-phone-tab="status"] #game #game-layout #left-sidebar #status,
+.phone-preview[data-phone-tab="rooms"] #game #game-layout #left-sidebar #rooms,
+.phone-preview[data-phone-tab="actions"] #game #game-layout #right-sidebar #actions,
+.phone-preview[data-phone-tab="actions"] #game #game-layout #right-sidebar #quick-controls,
+.phone-preview[data-phone-tab="actions"] #game #game-layout #right-sidebar footer{display:grid!important}
+.phone-preview[data-phone-tab="tasks"] #game #game-layout #right-sidebar #phone-tasks{display:flex!important;flex-direction:column;gap:8px;flex:none}
+.phone-preview #phone-tasks h2{display:block!important;font-size:15px;margin:0}
+.phone-preview #phone-tasks p{font-size:13px;margin:3px 0;color:#cbbad8}
+.phone-preview .phone-task-row{display:grid;grid-template-columns:24px minmax(0,1fr);gap:3px 8px;padding:10px;background:#231a30;border:1px solid #514064;border-radius:6px}
+.phone-preview .phone-task-row span{grid-row:span 2;font-size:19px;color:#c0a3de}
+.phone-preview .phone-task-row small{letter-spacing:0;font-size:11px}
+.phone-preview .phone-task-row[data-done="true"] span{color:#8fcca4}
+.phone-preview #install-app:not([hidden]){position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:110;font-size:12px}
+.phone-preview #game:not([inert])~#install-app{display:none}
+.phone-preview #install-guide{z-index:120}
+
+/* No double-tap or pinch zoom; normal one-finger scrolling stays enabled. */
+html.phone-preview,html.phone-preview body{touch-action:pan-x pan-y;overscroll-behavior:none}
+.phone-preview button,.phone-preview a,.phone-preview .hotspot,.phone-preview input,.phone-preview select,.phone-preview textarea{touch-action:manipulation}
+.phone-preview #install-app:not([hidden]){top:max(8px,env(safe-area-inset-top));bottom:auto}

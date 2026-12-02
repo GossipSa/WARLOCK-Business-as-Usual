@@ -66,3 +66,8 @@ html.phone-preview,html.phone-preview body{height:100%;width:100%;margin:0;overf
 .phone-preview #install-app:not([hidden]){position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:110;font-size:12px}
 .phone-preview #game:not([inert])~#install-app{display:none}
 .phone-preview #install-guide{z-index:120}
+
+/* No double-tap or pinch zoom; normal one-finger scrolling stays enabled. */
+html.phone-preview,html.phone-preview body{touch-action:pan-x pan-y;overscroll-behavior:none}
+.phone-preview button,.phone-preview a,.phone-preview .hotspot,.phone-preview input,.phone-preview select,.phone-preview textarea{touch-action:manipulation}
+.phone-preview #install-app:not([hidden]){top:max(8px,env(safe-area-inset-top));bottom:auto}

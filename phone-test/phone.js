@@ -1,6 +1,8 @@
 'use strict';
 (()=>{
 const root=document.documentElement;
+for(const name of ['gesturestart','gesturechange','gestureend'])document.addEventListener(name,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 const bar=el('nav','');bar.id='phone-nav';bar.setAttribute('aria-label','Разделы');
 const tabs=[['rooms','Локации'],['actions','Действия'],['tasks','Задачи'],['status','Статус']];
 const taskList=el('section','');taskList.id='phone-tasks';$('right-sidebar').prepend(taskList);
