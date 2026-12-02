@@ -47,7 +47,7 @@ function menuPage(page='home'){
  return
  }
  if(page==='rules'){
- const [title,bg,copy]=tutorialPages[tutorialIndex];frame.style.backgroundImage='url(assets/'+bg+'.png)';
+ const [title,bg,copy]=tutorialPages[tutorialIndex];frame.style.backgroundImage='url(assets/'+bg+'.webp)';
  let top=el('div','');top.className='tutorial-top';top.append(el('small','WARLOCK / ВВОДНЫЙ ИНСТРУКТАЖ'),btn('× В меню',()=>menuPage()));content.append(top);
  let card=el('div','');card.className='tutorial-card';card.append(el('h1',title),el('p',copy));content.append(card);
  let nav=el('div','');nav.className='tutorial-nav';nav.append(btn('Назад',()=>{tutorialIndex--;menuPage('rules')},tutorialIndex===0),el('span',(tutorialIndex+1)+' / '+tutorialPages.length),btn(tutorialIndex===tutorialPages.length-1?(starting?'Начать игру':'Готово'):'Далее',()=>{if(tutorialIndex<tutorialPages.length-1){tutorialIndex++;menuPage('rules')}else if(starting){if(readSlot(selectedSlot)){menuPage('confirm')}else resetAndEnter()}else menuPage()}));content.append(nav);return

@@ -56,7 +56,7 @@ function syncRoom(){if(!audioStarted||!soundCtx)return;musicPulse();let room=act
 }
 function ambientDetail(){/* No repetitive incidental sounds over the soundtrack. */}
 // User's Howard theme replaces the synthesized music, not the room effects.
-const howardTheme=new Audio('assets/howard-theme.mp3?v=23');howardTheme.loop=true;howardTheme.preload='metadata';
+const howardTheme=new Audio('assets/howard-theme.m4a?v=52');howardTheme.loop=true;howardTheme.preload='metadata';
 function musicPulse(){howardTheme.volume=Math.max(0,Math.min(1,soundPrefs.master*soundPrefs.music));if(!audioStarted||document.hidden||soundPrefs.muted||!$('main-menu').hidden||s.finished||!soundPrefs.music||!soundPrefs.master){howardTheme.pause();return}if(howardTheme.paused)howardTheme.play().catch(()=>{})}
 async function unlockSound(){if(!audioInit())return;try{await soundCtx.resume()}catch{}if(soundCtx.state!=='running')return;loadCoffeeSamples();if(!audioStarted){audioStarted=true;syncRoom();musicPulse();}updateSound();syncRoom();musicPulse()}
 document.addEventListener('pointerdown',unlockSound);document.addEventListener('keydown',unlockSound);document.addEventListener('visibilitychange',()=>{updateSound();syncRoom();if(document.hidden){stopCoffeeSounds();soundCtx?.suspend().catch(()=>{})}else if(audioStarted)unlockSound()});
