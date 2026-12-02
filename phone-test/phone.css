@@ -43,3 +43,26 @@ html.phone-preview,html.phone-preview body{height:100%;width:100%;margin:0;overf
 .phone-preview #location{font-size:11px;top:7px;left:7px;padding:5px 8px}
 .phone-preview #notice{font-size:11px;bottom:5px;left:5px}
 @media (orientation:landscape) and (max-height:520px){.phone-preview #game{max-width:none}.phone-preview #game #game-layout{display:grid;grid-template-columns:55% 45%;grid-template-rows:minmax(0,1fr)}.phone-preview #game #game-center{max-height:none;grid-column:1;grid-row:1;overflow:auto}.phone-preview #game #game-center #scene{max-height:57dvh}.phone-preview #game-layout .game-sidebar{grid-column:2;grid-row:1;max-height:none}.phone-preview #phone-nav{padding:2px}.phone-preview #phone-nav button{min-height:36px}}
+
+/* Exclusive tabs override legacy desktop and phone selectors. */
+.phone-preview #game #game-layout #left-sidebar #status,
+.phone-preview #game #game-layout #left-sidebar #rooms,
+.phone-preview #game #game-layout #right-sidebar #actions,
+.phone-preview #game #game-layout #right-sidebar #quick-controls,
+.phone-preview #game #game-layout #right-sidebar footer,
+.phone-preview #game #game-layout #right-sidebar #phone-tasks{display:none!important}
+.phone-preview[data-phone-tab="status"] #game #game-layout #left-sidebar #status,
+.phone-preview[data-phone-tab="rooms"] #game #game-layout #left-sidebar #rooms,
+.phone-preview[data-phone-tab="actions"] #game #game-layout #right-sidebar #actions,
+.phone-preview[data-phone-tab="actions"] #game #game-layout #right-sidebar #quick-controls,
+.phone-preview[data-phone-tab="actions"] #game #game-layout #right-sidebar footer{display:grid!important}
+.phone-preview[data-phone-tab="tasks"] #game #game-layout #right-sidebar #phone-tasks{display:flex!important;flex-direction:column;gap:8px;flex:none}
+.phone-preview #phone-tasks h2{display:block!important;font-size:15px;margin:0}
+.phone-preview #phone-tasks p{font-size:13px;margin:3px 0;color:#cbbad8}
+.phone-preview .phone-task-row{display:grid;grid-template-columns:24px minmax(0,1fr);gap:3px 8px;padding:10px;background:#231a30;border:1px solid #514064;border-radius:6px}
+.phone-preview .phone-task-row span{grid-row:span 2;font-size:19px;color:#c0a3de}
+.phone-preview .phone-task-row small{letter-spacing:0;font-size:11px}
+.phone-preview .phone-task-row[data-done="true"] span{color:#8fcca4}
+.phone-preview #install-app:not([hidden]){position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:110;font-size:12px}
+.phone-preview #game:not([inert])~#install-app{display:none}
+.phone-preview #install-guide{z-index:120}
