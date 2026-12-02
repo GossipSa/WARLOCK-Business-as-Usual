@@ -5,7 +5,7 @@
 #hands[data-pose="idle"]{width:37%;max-height:35%;bottom:-12%;max-width:none;transform:translateX(-50%);transform-origin:center bottom}
 #hands[data-pose="coffee"],#hands[data-pose="pen"],#hands[data-pose="flask"],#hands[data-pose="tube"],#hands[data-pose="petri"],#hands[data-pose="pipette"],#hands[data-pose="sample"]{left:72%;max-width:42%;max-height:55%;bottom:-7%}
 #hands[data-pose="pen"]{max-height:40%;bottom:-8%;left:65%}
-#hands[data-pose="phone"],#hands[data-pose="badge"]{left:35%;max-height:58%;bottom:-6%}
+#hands[data-pose="badge"]{left:35%;max-height:58%;bottom:-6%}
 #hands[data-pose="case"],#hands[data-pose="flower"]{max-width:57%;max-height:53%;bottom:-6%}
 #scene[data-room="lobby"] #hands[data-pose="idle"]{visibility:hidden}
 #hands.lift{transform:translate(-50%,-12%) scale(1.07)}
@@ -64,13 +64,6 @@
 #game #scene{flex:none;align-self:center;width:min(100%,calc(70dvh * 16 / 9));height:auto;min-height:0;max-height:none;aspect-ratio:16/9}
 #game #background{inset:0;object-fit:fill}
 @media(max-width:650px){#game #scene{width:100%;height:auto;min-height:0;aspect-ratio:16/9}#scene #hands[data-pose="idle"]{width:44%;bottom:-13%}#scene[data-room="meeting"] #hands[data-pose="idle"]{width:43%;bottom:-12%}#scene[data-room="control"] #hands[data-pose="idle"]{width:40%;bottom:-13%}#scene #hands:not([data-pose="idle"]){max-height:53%}}
-#smartphone-overlay[hidden]{display:none!important}#smartphone-overlay{position:absolute;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;background:#09071055}
-#scene.phone-open #hands{visibility:hidden}
-.smartphone{width:min(330px,90%);height:94%;background:#15121d;border:7px solid #09080b;border-radius:26px;box-shadow:0 12px 45px #000b;display:flex;flex-direction:column;overflow:hidden;color:#f1edf6}
-.smartphone-status,.smartphone-head{display:flex;align-items:center;justify-content:space-between;padding:5px 10px;background:#231b30;font-size:12px;gap:6px;flex-shrink:0}
-.smartphone-head button{padding:5px 7px;font-size:12px}.smartphone-body{flex:1;min-height:0;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:7px}
-.smartphone-contact{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;padding:12px;background:#211a2c;flex-shrink:0}.smartphone-contact small{letter-spacing:0;font-size:12px;display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.smartphone-date{text-align:center;letter-spacing:0}.bubble{max-width:88%;padding:9px 11px;margin:0;font-size:13px;line-height:1.35;border-radius:12px;flex-shrink:0}.bubble.incoming{align-self:flex-start;background:#30263e}.bubble.outgoing{align-self:flex-end;background:#61427d}.smartphone-options{display:grid;gap:5px;flex-shrink:0}.smartphone-options button{font-size:12px;text-align:left;padding:7px;background:#1f182c}
 /* Howard's eyesight: interfaces remain readable so glasses can always be put back on. */
 #scene #background,#scene #hands{transition:filter .25s ease}
 #scene.glasses-off #background{filter:blur(9px);transform:scale(1.035)}
@@ -91,7 +84,7 @@
 #scene #hands.lift{transform:translate(-50%,-12%) scale(1.07)}
 #scene #hands[data-pose="coffee"].coffee-motion{animation:howard-sip 2.8s ease-in-out both;transform-origin:50% 65%}
 #scene #hands[data-pose="coffee"].coffee-putdown{animation:howard-cup-away .7s ease-in both}
-#game.vision-blur #panel,#game.vision-blur #computer,#game.vision-blur #smartphone-overlay .smartphone,#game.vision-blur #notice,#game.vision-blur #location,#game.vision-blur #howard-speech,#game.vision-blur #clock,#game.vision-blur #status,#game.vision-blur #reminder{filter:blur(4px)}
+#game.vision-blur #panel,#game.vision-blur #computer,#game.vision-blur #notice,#game.vision-blur #location,#game.vision-blur #howard-speech,#game.vision-blur #clock,#game.vision-blur #status,#game.vision-blur #reminder{filter:blur(4px)}
 #game.vision-blur header button:not(#glasses-button),#game.vision-blur #rooms,#game.vision-blur #actions,#game.vision-blur footer button{filter:blur(2.5px)}
 #game #glasses-button{position:relative;z-index:31;filter:none}
 /* Compact, always visible status dashboard above the room scene. */
@@ -170,3 +163,4 @@ footer{justify-content:flex-end}
 #left-sidebar>*{flex-shrink:0}
 #device-notice:not([hidden]){position:fixed;inset:0;z-index:9999;background:#15101e;display:grid;place-items:center;padding:24px;text-align:center}#device-notice>div{max-width:480px}#device-notice h1{font-size:24px;color:#dac4f4}#device-notice p{line-height:1.55;color:#cbbbdc}.phone-blocked #game,.phone-blocked #main-menu{visibility:hidden}
 @media(min-width:600px) and (max-width:999px){#game-layout{display:grid;grid-template-columns:130px minmax(0,1fr) 145px;gap:6px;padding:6px;align-items:start}#game-layout .game-sidebar{display:flex;flex-direction:column;max-height:calc(100dvh - 78px);padding:7px;overflow:auto}#game-layout .game-sidebar>h2{display:block}#left-sidebar #status{display:grid;grid-template-columns:1fr;padding:0;width:auto}#left-sidebar #rooms,#right-sidebar #actions,#quick-controls,#right-sidebar footer{display:grid;grid-template-columns:1fr;width:auto;gap:6px;padding:0;background:transparent}#game-layout .game-sidebar button{width:100%;font-size:12px;padding:7px 8px}#game-center{width:100%;min-width:0}#game-center #scene{aspect-ratio:16/9;min-height:0;height:auto}#game-layout #panel h2,#game-layout .pc-body h2{display:block}}
+#book-overlay[hidden]{display:none!important}#book-overlay{position:absolute;inset:0;z-index:16;background:#0b0810b8;display:flex;align-items:center;justify-content:center;padding:12px}#scene.book-open #hands,#scene.book-open #hotspots{visibility:hidden}.reading-book{width:min(650px,96%);max-height:96%;overflow:auto;background:#ede4cf;color:#322b25;border:7px solid #392e37;border-radius:4px;padding:clamp(16px,3vw,34px);box-shadow:0 12px 45px #000b;font-family:Georgia,serif}.book-heading,.book-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.reading-book small{color:#665747;letter-spacing:.08em;font-family:system-ui,sans-serif}.reading-book h2{font-size:clamp(18px,2.4vw,27px);margin:22px 0 12px}.reading-book p{font-size:clamp(15px,1.7vw,20px);line-height:1.75}.reading-book button{background:#d9cbb4;color:#352a25;border-color:#a89a87;padding:7px 12px}.book-nav{border-top:1px solid #b8a98e;margin-top:18px;padding-top:12px;font-size:13px}.book-anomaly{color:#713c55;font-style:italic}#game.vision-blur #book-overlay .reading-book{filter:blur(4px)}

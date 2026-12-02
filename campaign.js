@@ -36,7 +36,7 @@ function updateNotificationBadge(){let b=$('notification-button');if(b)b.textCon
 function notificationCenter(){let p=panel('Центр уведомлений');p.append(btn('Отметить все прочитанными',()=>{campaign().notices.forEach(n=>n.read=true);save();updateNotificationBadge();notificationCenter()}));for(const n of campaign().notices){p.append(el('p',(n.read?'':'● ')+'День '+(n.day+1)+' · '+n.hour+':00 · '+n.title+' — '+n.copy));if(n.app)p.append(btn('Открыть '+n.app,()=>{n.read=true;save();updateNotificationBadge();closePanel();s.room='office';render();openComputer(n.app)}))}}
 function campaignTick(){if(s.finished)return;for(const m of mails())if(!pc.read[m[0]])notifyCampaign('mail-'+m[0],'Почта',m[1]+': '+m[2],'mail');for(const e of dayAgenda()){if(e.hour===s.hour||e.hour===s.hour+1)notifyCampaign('event-'+e.id+'-'+s.hour,'Календарь',(e.hour>s.hour?'Через час: ':'Начинается: ')+e.title,'calendar')}if(s.stability<=25)notifyCampaign('tower-'+s.day,'Тревога','Критическая стабильность башни');if(finFree()<0)notifyCampaign('finance-'+s.day,'Финансы','Дефицит свободного резерва','finance')}
 const previousHour=window.hourChanged;
-window.hourChanged=()=>{refreshPhoneBadge(true);campaignTick()};
+window.hourChanged=()=>{campaignTick()};
 window.beforeHour=()=>true;
 showReminder=function(){campaignTick()};
 const oldEnter=enterGame;

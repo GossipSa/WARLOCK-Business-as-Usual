@@ -9,7 +9,6 @@ lobby:['Порядок доступа менять без моего согла�
 coffee:['Наконец-то.','Хотя бы с этим они справились.','Кофе. Остальное подождёт.'],
 glassesOff:['Замечательно. Теперь я даже не вижу, кто мне мешает.','Без очков здесь значительно спокойнее.'],
 glassesOn:['Так гораздо лучше.','Вернёмся к работе.'],
-phone:['Посмотрим, кому я понадобился.','Неужели опять Пенелопа?'],
 poppi:['Пенелопа…','Удивительно, с какой настойчивостью она этим занимается.','Кто вообще позволил им зарегистрировать меня?'],
 dex:['Мистер Хоук, следите за тоном.','И это он называет обслуживанием?'],
 wilson:['Шерифу понадобится официальный ответ.','Уилсон не оставит этот вопрос без внимания.'],
@@ -30,6 +29,5 @@ howardSay(s.room);
 const originalLog=log;log=function(t){originalLog(t);if(t.includes('Выпил кофе'))howardSay('coffee');else if(t.startsWith('Уехал домой'))howardSay('На сегодня достаточно.');else if(t.includes('Уснул'))howardSay('sleep');else if(t.includes('Провёл исследование'))howardSay('research');else if(t.includes('Стабилизировал'))howardSay('tower');else if(t.startsWith('Совещание: '))howardSay(t.slice(11));else if(t.startsWith('Поппи:'))howardSay('poppi');else if(t.startsWith('Декс Хоук:'))howardSay('dex');else if(t.startsWith('Шериф Уилсон:'))howardSay('wilson');else if(t.startsWith('Надин:'))howardSay('nadine')};
 let lastSpeechRoom=s.room,lastSpeechDay=s.day,lastSpeechHour=s.hour;const beforeSpeechRender=render;render=function(){beforeSpeechRender();if(s.day!==lastSpeechDay)howardSay('newDay');else if(s.room!==lastSpeechRoom)howardSay(s.room);else if(s.hour!==lastSpeechHour&&s.hour===WORK_END)howardSay('end');else if(s.hour!==lastSpeechHour&&s.fatigue>=75)howardSay('tired');lastSpeechRoom=s.room;lastSpeechDay=s.day;lastSpeechHour=s.hour};
 const beforeSpeechGlasses=toggleGlasses;toggleGlasses=function(){if(busy)return;beforeSpeechGlasses();howardSay(s.flags.glassesOff?'glassesOff':'glassesOn')};
-const beforeSpeechPhone=openPhone;openPhone=function(cb){beforeSpeechPhone(cb);howardSay('phone')};
 const beforeSpeechPanel=panel;panel=function(title){let p=beforeSpeechPanel(title);if(title.startsWith('Ежедневный'))howardSay('report');else if(title.startsWith('Документы'))howardSay('documents');else if(title==='Приёмная')howardSay('visitors');return p};
 const beforeSpeechComputer=openComputer;openComputer=function(app){beforeSpeechComputer(app);if(currentApp)howardSay('mail')};

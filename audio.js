@@ -35,7 +35,6 @@ function fx(name){switch(name){
  case 'step':for(let i=0;i<3;i++){hiss(.12,.07,180,i*.19,'lowpass');tone(85,.085,.03,i*.19,'sine','effects',45)}break;
  case 'gate':hiss(.85,.09,330,0,'lowpass');tone(65,.78,.08,0,'triangle','effects',48);tone(210,.12,.05,.76);break;
  case 'knock':for(let i=0;i<3;i++){tone(135,.10,.11,i*.15,'triangle','effects',80);hiss(.06,.06,450,i*.15)}break;
- case 'phone':tone(740,.12,.075,0,'sine','notifications');tone(988,.20,.07,.14,'sine','notifications');break;
  case 'alert':tone(440,.16,.08,0,'triangle','notifications');tone(330,.22,.07,.21,'triangle','notifications');break;
  case 'calendar':tone(660,.18,.065,0,'sine','notifications');tone(880,.22,.065,.18,'sine','notifications');break;
  case 'glasses':hiss(.12,.025,1800);break;
@@ -71,8 +70,6 @@ const audioLog=log;log=function(t){audioLog(t);if(t.includes('Выпил коф�
 const audioPose=setPose;setPose=function(p,lift=false){let prev=pose;audioPose(p,lift);if(p===prev)return;if(['flask','tube','petri','sample'].includes(p))fx('glass');else if(p==='pipette')fx('analyzer');else if(p==='case')fx('paper');else if(p==='pen')fx('pen');else if(p==='badge')fx('badge')};
 const audioGlasses=toggleGlasses;toggleGlasses=function(){audioGlasses();fx('glasses')};
 const audioPanel=panel;panel=function(title){let p=audioPanel(title);if(title.startsWith('Документы')||title.startsWith('Ежедневный'))fx('paper');if(title==='Приёмная')fx('knock');return p};
-const audioPhone=openPhone;openPhone=function(cb){audioPhone(cb);fx('click')};
-const audioBadge=refreshPhoneBadge;refreshPhoneBadge=function(alert=false){let count=availableChats().filter(({i})=>!s.phone.announced[i]).length;let oldPing=ping;if(alert)ping=()=>{};try{audioBadge(alert)}finally{ping=oldPing}if(alert&&count&&pc.sound)fx('phone')};
 const audioMenu=menuPage;menuPage=function(page){audioMenu(page);stopCoffeeSounds();syncRoom()};
 const audioEnter=enterGame;enterGame=function(){audioEnter();syncRoom();musicPulse()};
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(b&&!b.disabled)fx('click')},true);
