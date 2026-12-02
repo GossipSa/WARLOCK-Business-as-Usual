@@ -15,10 +15,11 @@ if(!localStorage.getItem('warlock-slots-migrated')){
  localStorage.setItem('warlock-slots-migrated','1');
 }
 function readSlot(i){try{return JSON.parse(localStorage.getItem(slotKeys(i))||'null')}catch{return null}}
-let slotStarted=!!readSlot(activeSlot);
-let s=readSlot(activeSlot)?.data||fresh();
+let training=sessionStorage.getItem('warlock-training')==='yes';
+let slotStarted=!training&&!!readSlot(activeSlot);
+let s=training?fresh():(readSlot(activeSlot)?.data||fresh());
 s.flags??={};s.loyalty??=75;s.reputation??=80;s.audit??=[];s.budget??=100;let pose='idle',busy=false,meetingIndex=0,meetingOpen=false;
-const save=()=>{if(slotStarted)localStorage.setItem(slotKeys(activeSlot),JSON.stringify({data:s,updated:Date.now()}))};
+const save=()=>{if(slotStarted&&!training)localStorage.setItem(slotKeys(activeSlot),JSON.stringify({data:s,updated:Date.now()}))};
 function el(tag,txt){let e=document.createElement(tag);e.textContent=txt;return e}
 function btn(txt,fn,disabled=false){let b=el('button',txt);b.disabled=disabled;b.onclick=fn;return b}
 function note(txt){$('notice').textContent=txt}
@@ -102,7 +103,7 @@ function labReportSheet(r,readOnly=false){
  let raw=el('div','');raw.className='lab-readings';raw.append(el('b','Показания анализатора'),el('p',r.mode==='risk'?'Интенсивное фиолетовое свечение. Выраженная реакция на поле башни. '+(r.stabilityAfter<r.stabilityBefore?'Стабильность снизилась.':'Снижение ограничено нижним пределом шкалы.'):'Слабое фиолетовое свечение. Слабая корреляция. Дестабилизация не зарегистрирована.'));paper.append(raw,el('h3','Наблюдения'));
  for(const [id,label] of labObservations){let row=el('label','');row.className='lab-check';let input=el('input','');input.type='checkbox';input.checked=r.checked.includes(id);input.disabled=readOnly;input.onchange=()=>{r.checked=input.checked?[...new Set([...r.checked,id])]:r.checked.filter(x=>x!==id);save()};row.append(input,el('span',label));paper.append(row)}
  if(readOnly){paper.append(el('h3','Заключение'),el('p',r.decision||'Не указано'),el('p',r.comment||'Без примечаний'),el('p',r.correct?'Сверка: наблюдения соответствуют показаниям.':'Сверка: выявлены расхождения с показаниями.'),el('p','Подписано: N. Howard'));return paper}
- let label=el('label','Заключение');let select=el('select','');for(const opt of ['','Продолжить наблюдение','Передать на дополнительную проверку','Засекретить результаты','Завершить работу с образцом']){let o=el('option',opt||'Выберите решение');o.value=opt;select.append(o)}select.value=r.decision;select.onchange=()=>{r.decision=select.value;save()};label.append(select);paper.append(label);let comment=el('textarea','');comment.placeholder='Примечание Говарда (необязательно)';comment.value=r.comment;comment.oninput=()=>{r.comment=comment.value;save()};paper.append(comment);
+ let label=el('label','Заключение');let select=el('select','');for(const opt of ['','Продолжить наблюдение','Передать на дополнительную проверку','Засекретить результаты','Завершить работу с образцом']){let o=el('option',opt||'Выберите решение');o.value=opt;select.append(o)}select.value=r.decision;select.onchange=()=>{r.decision=select.value;save()};label.append(select);paper.append(label);
  return paper
 }
 function labSummary(){let r=s.pendingLab;if(!r)return;let p=panel('Папка исследовательского отдела');setPose('case');p.classList.add('lab-summary-panel');let paper=labReportSheet(r);p.append(paper);let warning=el('p','');warning.className='lab-sign-warning';p.append(warning,btn('Подписать протокол',()=>{if(!s.pendingLab||s.pendingLab!==r)return;if(!r.checked.length||!r.decision){warning.textContent='Отметьте наблюдения и выберите заключение.';return}r.observed=r.observed.filter(x=>x!=='field'||r.stabilityAfter<r.stabilityBefore);r.correct=r.checked.length===r.observed.length&&r.observed.every(x=>r.checked.includes(x));s.labReports??=[];s.labReports.push({...r,checked:[...r.checked]});finCheckResearch();delete s.pendingLab;s.research++;if(!r.correct){s.audit.push({day:s.day,field:'Протокол '+r.id});s.reputation=Math.max(0,s.reputation-2)}if(r.decision==='Засекретить результаты')s.flags.secret=true;log('Провёл исследование: '+r.id+' · '+(r.mode==='risk'?'резонанс':'щадящий анализ'));save();closePanel();setPose('pen');note(r.correct?'Протокол '+r.id+' подписан и сохранён.':'Протокол '+r.id+' подписан. Зафиксированы расхождения.');if(s.hour<WORK_END)advance();else render();setTimeout(()=>{if(pose==='pen'){setPose('idle');render()}},900)}))}

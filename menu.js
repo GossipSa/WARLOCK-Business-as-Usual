@@ -23,10 +23,10 @@ tutorialPages.push(
  ['Инструктаж · Ответственность','office2','Следите за усталостью, стабильностью башни, лояльностью и репутацией. Финансовый терминал показывает бюджет и обязательства. Не расходуйте средства без проверки резерва.\n\nАномальное воздействие на Говарда не всегда очевидно. В научном разделе компьютера доступны наблюдения медицинской службы. При необычных явлениях сверяйтесь с журналом и при необходимости прервите контакт с образцами.\n\nВажнее всего не количество подписей, а понимание происходящего. Сопоставляйте документы и наблюдения. При необходимости возвращайтесь к инструкции через главное меню или кнопку «Справка» в игре.\n\nУдачного рабочего дня, мистер Говард.']
 );
 let tutorialIndex=0,starting=false;
-function enterGame(){menu.hidden=true;$('game').inert=false;slotStarted=true;save();if(events[s.hour]&&!s.finished)showReminder()}
+function enterGame(){menu.hidden=true;$('game').inert=false;slotStarted=!training;save();if(events[s.hour]&&!s.finished)showReminder()}
 let selectedSlot=activeSlot,slotMode='continue';
-function switchSlot(i,reset=false){if(!validSlot(i))return;save();if(reset)localStorage.removeItem(slotKeys(i));localStorage.setItem('warlock-active-slot',String(i));sessionStorage.setItem('warlock-new-game','yes');location.reload()}
-function resetAndEnter(){switchSlot(selectedSlot,true)}
+function switchSlot(i,reset=false){if(!validSlot(i))return;save();sessionStorage.removeItem('warlock-training');sessionStorage.removeItem('warlock-training-slot');if(reset)localStorage.removeItem(slotKeys(i));localStorage.setItem('warlock-active-slot',String(i));sessionStorage.setItem('warlock-new-game','yes');location.reload()}
+function resetAndEnter(){sessionStorage.setItem('warlock-training','yes');sessionStorage.setItem('warlock-training-slot',String(selectedSlot));sessionStorage.setItem('warlock-new-game','yes');location.reload()}
 function menuPage(page='home'){
  hideReminder();menu.hidden=false;$('game').inert=true;menu.replaceChildren();menu.className='menu-'+page;
  const frame=el('section','');frame.className='menu-frame';menu.append(frame);
@@ -43,7 +43,7 @@ function menuPage(page='home'){
  for(let i=1;i<=3;i++){let saved=readSlot(i),d=saved?.data,card=el('section','');card.className='save-slot';
  card.append(el('small','СЛОТ 0'+i+(i===activeSlot&&d?' · ТЕКУЩИЙ':'')),el('h2',d?(d.finished?'Кампания завершена':'День '+(d.day+1)+' / 10 · '+d.hour+':'+String(d.minute||0).padStart(2,'0')):'Свободный слот'));
  if(d){card.append(el('p',(rooms[d.room]||'Кабинет')+' · Исследований: '+(d.research||0)),el('p','Сохранено: '+new Date(saved.updated).toLocaleString('ru-RU')));}
- card.append(btn(slotMode==='new'?(d?'Начать заново':'Новая игра'):'Загрузить',()=>{selectedSlot=i;if(slotMode==='continue'){if(i===activeSlot)enterGame();else switchSlot(i);return}starting=true;tutorialIndex=0;menuPage('rules')},slotMode==='continue'&&!d));list.append(card)}
+ card.append(btn(slotMode==='new'?(d?'Начать заново':'Новая игра'):'Загрузить',()=>{selectedSlot=i;if(slotMode==='continue'){if(i===activeSlot&&!training)enterGame();else switchSlot(i);return}starting=true;tutorialIndex=0;menuPage('rules')},slotMode==='continue'&&!d));list.append(card)}
  return
  }
  if(page==='rules'){
